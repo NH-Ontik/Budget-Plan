@@ -1,0 +1,15 @@
+<section id="appx-lines" class="foot-pad">
+<p class="eyebrow">Appendix B · How each AI line is worked out</p>
+<h2>Usage × price = cost</h2>
+<table>
+<tr><th style="width:270px">Line</th><th style="width:620px">Usage</th><th>Working</th><th class="n" style="width:130px">USD</th></tr>
+<tr><td>Claim extraction</td><td>5,000 documents, 7,000 tokens in and 1,000 out each; a quarter re-run on Sonnet. Pilot: 40 sources × 20 rounds</td><td>$0.0036 × 5,000 = $18; pilot 800 × $0.012 = $9.60, rounded to $10</td><td class="n">28</td></tr>
+<tr><td>Embeddings</td><td>5,000 documents × 4,900 tokens, 18,000 claims × 75, and questions ≈ 28M tokens, 3 passes</td><td>84M × $0.01 = $0.84; budgeted at a dearer model’s $0.13: $10.92</td><td class="n">12</td></tr>
+<tr><td>300-question test</td><td>Eight runs of different sizes (next slide)</td><td>$0.167 a question × 300 = $50 a full run</td><td class="n">335</td></tr>
+<tr><td>Founder’s testing</td><td>10 paid answers a working day × 22 days × 12 months = 2,640</td><td>2,640 × $0.036 = $95</td><td class="n">100</td></tr>
+<tr><td>Testers, Q4 only</td><td>$90 a month buys 2,500 answers: 11 a day for each of 10 testers</td><td>$90 × 3 months</td><td class="n">270</td></tr>
+<tr><td>OpenRouter fee</td><td>5.5% of each quarter’s credit purchase, rounded up</td><td>$9 + $6 + $6 + $22</td><td class="n">43</td></tr>
+<tr class="total"><td>AI model use</td><td></td><td></td><td class="n">788</td></tr>
+</table>
+<p class="foot">Document sizes and claims per document are measured on the base held today: 149 sources averaging about 4,900 tokens; 598 claims of about 75 tokens.</p>
+</section>
