@@ -3,114 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xyra twelve-month sprint plan</title>
-<meta name="claude:search" content="An interactive twelve-month sprint plan for building a geopolitical research AI: 24 two-week sprints and four catch-up weeks, each tied to a fixed budget. Every sprint, check, outcome and budget line has an expandable explanation and an expandable validation that shows its working. Sliders change the cost per answer and the number of documents, and everything is re-checked live. Dark page with a lime accent, a year timeline, progress strips and a cumulative spend chart.">
+<title>Geopolitical Knowledgebase twelve-month sprint plan</title>
+<meta name="claude:search" content="Sponsor-ready twelve-month plan for the Geopolitical Knowledgebase, a research AI that shows its evidence: a one-minute summary, what the sponsor receives and when, where every dollar and taka goes, 24 sprints, ten live checks, named risks, measured and assumed figures, and a searchable list of sponsor questions. Sliders change assumptions and every check re-runs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f5ef,#090a09);--bg2:light-dark(#ffffff,#111311);--bg3:light-dark(#e9ebe2,#1a1d1a);--line:light-dark(#d5d9cc,#272b27);--ink:light-dark(#0a0c0a,#ecede6);--mut:light-dark(#5a6056,#9da298);--acc:#c5f838;--accink:light-dark(#3d6600,#c5f838);--bad:light-dark(#b3261e,#ff8a7a);--q1:#c5f838;--q2:#6fd6c6;--q3:#9fb4ff;--q4:#f2a3d3;--disp:"Roboto Condensed","Arial Narrow",sans-serif;--body:Inter,system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Layout idea: a sponsor document in reading order (summary, receipt, money, plan, proof, risk, questions, sources); deck palette and fonts so both sponsor documents match. */
+:root{--bg:#F7F5EF;--bg2:#FBFAF6;--bg3:#ECE8DE;--line:#CFC8B8;--ink:#14213D;--mut:#4A5568;--acc:#2F5D50;--accink:#2F5D50;--bad:#B3261E;--link:#2E5A8C;--rust:#A63D2A;--onq:#14213D;--hl:#FFF3C4;--q1:#8FB3D9;--q2:#8CC7B3;--q3:#E3B75B;--q4:#E9A27F;--disp:"EB Garamond",Georgia,"Times New Roman",serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1524;--bg2:#151E33;--bg3:#1D2842;--line:#2C3856;--ink:#F2EEE4;--mut:#B7C0CF;--acc:#7CC4A6;--accink:#7CC4A6;--bad:#FF9A8B;--link:#8FB3E8;--rust:#E9A27F;--hl:#3A3520;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1524;--bg2:#151E33;--bg3:#1D2842;--line:#2C3856;--ink:#F2EEE4;--mut:#B7C0CF;--acc:#7CC4A6;--accink:#7CC4A6;--bad:#FF9A8B;--link:#8FB3E8;--rust:#E9A27F;--hl:#3A3520;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,52px);font-weight:800}
-h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;margin-bottom:6px}
-h3{font-size:20px;font-weight:700}
-p{margin:.4em 0}
+html{scroll-padding-top:132px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(4vw,16px)}
+.band.alt{background:var(--bg3)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.1;margin:0;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+h3{font-size:22px;font-weight:700}
+p{margin:.45em 0}
+a{color:var(--link)}
 .mut{color:var(--mut)}.small{font-size:14px}
-header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,16px) 0}
-nav.scroll a{flex:none;text-decoration:none;color:var(--mut);font:600 15px var(--disp);padding:8px 12px;border-radius:99px}
+.eyebrow{font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin:0 0 6px}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:68ch;color:var(--mut);margin:0}
+.sechead{display:grid;gap:4px;margin-bottom:20px;max-width:75ch}
+.sechead p{color:var(--mut);margin:0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:18px;padding:8px max(4vw,16px) 0}
+.brand{font:700 24px var(--disp);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-left:8px}
+nav.scroll{display:flex;gap:2px;overflow-x:auto;flex:1}
+nav.scroll a{flex:none;text-decoration:none;color:var(--mut);font:600 14px var(--body);padding:9px 11px;border-radius:99px}
 nav.scroll a:hover{color:var(--ink);background:var(--bg3)}
-#tools{display:flex;gap:8px;flex-wrap:wrap;padding:8px max(4vw,16px) 10px}
-button{font:600 15px var(--body);min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--accink)}
-button[aria-pressed=true]{background:var(--acc);color:#0a0c0a;border-color:var(--acc)}
-:focus-visible{outline:2px solid var(--accink);outline-offset:2px}
-#status{display:inline-flex;align-items:center;gap:10px;font-weight:600;padding:8px 14px;border-radius:99px;background:var(--bg3)}
+nav.scroll a.on{color:var(--bg);background:var(--ink)}
+#tools{display:flex;gap:8px;align-items:center;padding:6px max(4vw,16px) 10px;overflow-x:auto}
+#tools>*{flex:none}
+#mini{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);padding:6px 12px;border-radius:99px;background:var(--bg3);white-space:nowrap;margin-right:auto}
+#mini i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+#mini.fail i{background:var(--bad)}
+button{font:600 14px var(--body);min-height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* hero */
+.hero{display:grid;gap:20px}
+#status{display:inline-flex;align-items:center;gap:10px;font-weight:600;padding:9px 16px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
 #status i{width:12px;height:12px;border-radius:50%;background:var(--acc);display:inline-block}
 #status.fail i{background:var(--bad)}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.fig{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.fig b{display:block;font:800 clamp(26px,3vw,34px)/1.05 var(--disp)}
-.fig span{color:var(--mut);font-size:14px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
-#ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-#ctl label{display:block;font-weight:600}
-#ctl output{font:800 22px var(--disp);color:var(--accink)}
-input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
-.pre{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.fig{background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:10px;padding:14px 16px}
+.fig b{display:block;font:600 clamp(28px,3.2vw,38px)/1.05 var(--disp);font-variant-numeric:tabular-nums}
+.fig>span{color:var(--mut);font-size:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px}
 /* expandables */
-details{border-radius:10px;margin-top:8px}
-details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:10px;font:600 14px var(--body);background:var(--bg3)}
+details{border-radius:8px;margin-top:8px}
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:8px;font:600 14px var(--body);background:var(--bg3)}
 details>summary::-webkit-details-marker{display:none}
-details>summary::before{content:"+";font:800 18px/1 var(--disp);width:18px;text-align:center}
+details>summary::before{content:"+";font:700 18px/1 var(--body);width:18px;text-align:center}
 details[open]>summary::before{content:"\2212"}
+.alt details>summary{background:var(--bg)}
 details.ex>summary{border-left:4px solid var(--mut)}
-details.va>summary{border-left:4px solid var(--accink)}
+details.va>summary{border-left:4px solid var(--acc)}
 details.va.no>summary{border-left-color:var(--bad)}
 details>div{padding:10px 12px 4px;font-size:15px}
 .vt{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
 .vt td,.vt th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.vt th{font-weight:700}
 .vt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vt td.r{white-space:nowrap;font-weight:700;color:var(--accink)}
 .vt td.r.no{color:var(--bad)}
 .scroll{overflow-x:auto}
+/* glance cards */
+.cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.gc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.gc h3{font-size:24px}
+.gc ul{margin:4px 0 4px;padding-left:20px}
+.gc .big{font:600 clamp(32px,3.4vw,44px)/1.05 var(--disp);color:var(--rust);font-variant-numeric:tabular-nums}
+/* timeline */
+#ms{display:grid;gap:0;border-top:2px solid var(--ink)}
+.msr{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(90px,200px);gap:16px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.msr .wk{font:600 26px/1 var(--disp);font-variant-numeric:tabular-nums}
+.msr .wk small{display:block;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.msr b{display:block}
+.msr .tr{height:8px;border-radius:4px;background:var(--bg3);position:relative}
+.msr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--c)}
+.msr.f .tr i{background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)}
+@media(max-width:640px){.msr{grid-template-columns:70px minmax(0,1fr)}.msr .tr{grid-column:1/-1}}
+.note{border-left:4px solid var(--rust);background:var(--bg2);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
 /* year strip */
 #strip{display:grid;grid-template-columns:repeat(52,minmax(0,1fr));gap:2px;align-items:end;height:150px;padding-top:6px}
 #strip button{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;height:100%;border-radius:4px}
-#strip .bar{background:var(--c);border-radius:4px 4px 2px 2px;min-height:6px;opacity:.85}
+#strip .bar{background:var(--c);border-radius:4px 4px 2px 2px;min-height:6px}
 #strip button.no .bar{outline:2px solid var(--bad);outline-offset:1px}
-#strip button:hover .bar,#strip button.on .bar{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
-#strip button:focus-visible .bar{outline:2px solid var(--accink)}
+#strip button:hover .bar,#strip button.on .bar{outline:2px solid var(--ink);outline-offset:1px}
+#strip button:focus-visible .bar{outline:3px solid var(--link)}
 #strip .rev{height:100%;border-radius:4px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--mut) 45%,transparent) 0 3px,transparent 3px 7px);border:1px dashed var(--mut)}
-#axis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:6px;font:700 14px var(--disp)}
+#axis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:6px;font:700 17px var(--disp)}
 #axis div{border-top:4px solid var(--c);padding-top:4px}
 #axis span{display:block;font:400 13px var(--body);color:var(--mut)}
+#ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+#ctl label{display:block;font-weight:600}
+#ctl output{font:600 26px var(--disp);color:var(--rust)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.pre{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 /* checks */
 #checks{display:grid;gap:10px}
-.ck{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ck{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .ck .hd,.oc .hd{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
-.m{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 17px var(--disp);background:var(--acc);color:#0a0c0a}
-.no>.hd .m,.m.no{background:var(--bad);color:#fff}
+.m{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--body);background:var(--acc);color:var(--bg)}
+.no>.hd .m,.m.no{background:var(--bad);color:var(--bg)}
 .ck b,.oc b{display:block}
 .why{color:var(--mut);font-size:14px}
-/* sprint list */
+/* sprints */
 .qcol{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.ql h3{border-bottom:4px solid var(--c);padding-bottom:6px;margin-bottom:6px}
-.ql button{all:unset;cursor:pointer;display:grid;grid-template-columns:2.6em minmax(0,1fr) auto auto;gap:8px;align-items:baseline;width:100%;padding:9px 6px;border-radius:8px}
+.ql h3{border-bottom:4px solid var(--c);padding-bottom:6px;margin-bottom:6px;font-size:21px}
+.ql button{all:unset;cursor:pointer;display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;width:100%;padding:9px 6px;border-radius:8px;font-size:15px}
 .ql button:hover,.ql button.on{background:var(--bg3)}
-.ql button:focus-visible{outline:2px solid var(--accink)}
-.ql .n{font:800 15px var(--disp);color:var(--mut)}
-.ql .s{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
-.ql .k{font:800 14px var(--disp);color:var(--accink)}.ql .k.no{color:var(--bad)}
+.ql button:focus-visible{outline:3px solid var(--link)}
+.ql .n{font:700 14px var(--body);color:var(--mut)}
+.ql .s{grid-column:2/-1;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ql .k{font:700 14px var(--body);color:var(--accink)}.ql .k.no{color:var(--bad)}
 .ql .rv{font-size:14px;color:var(--mut);padding:8px 6px;border-top:1px dashed var(--line)}
-#det h3{font-size:24px;margin:6px 0 8px}
+#det h3{font-size:28px;margin:8px 0}
 #det ul{margin:6px 0 10px;padding-left:20px}
 .chip{display:inline-block;font:600 13px var(--body);padding:3px 10px;border-radius:99px;background:var(--bg3);margin:2px 4px 2px 0}
-.chip.q{background:var(--c);color:#0a0c0a}
-.gate{border-left:4px solid var(--accink);padding:6px 10px;background:var(--bg3);border-radius:0 8px 8px 0;margin:8px 0}
+.chip.q{background:var(--c);color:var(--onq)}
+.gate{border-left:4px solid var(--acc);padding:8px 12px;background:var(--bg3);border-radius:0 8px 8px 0;margin:8px 0}
 /* outcome */
 #metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.mt{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
-.mt b.v{display:block;font:800 clamp(30px,3.6vw,40px)/1 var(--disp)}
+.mt{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mt b.v{display:block;font:600 clamp(30px,3.6vw,42px)/1 var(--disp);font-variant-numeric:tabular-nums}
 .mt .tg{color:var(--mut);font-size:14px}
 .prog{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:56px;margin-top:10px;border-top:2px dashed var(--mut);padding-top:2px}
 .prog i{display:block;background:var(--c);border-radius:2px 2px 0 0;min-height:2px}
 .prog.no{border-top-color:var(--bad)}
 #outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.oc{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.oc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
 .dots{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin-top:10px}
 .dots i{height:12px;border-radius:3px;background:var(--bg3)}
 .dots i.y{background:var(--c)}
 #regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.rg{border-radius:12px;padding:12px;background:var(--c);color:#0a0c0a}
-.rg b{font:800 26px var(--disp);display:block}
+.rg{border-radius:10px;padding:12px;background:var(--c);color:var(--onq)}
+.rg b{font:600 30px var(--disp);display:block}
 .rg span{font-size:14px}
 /* money */
 #chart{width:100%;height:240px;display:block}
@@ -119,28 +162,67 @@ table.tb{border-collapse:collapse;width:100%;font-size:15px}
 .tb th:first-child,.tb td:first-child{text-align:left}
 .tb td.over{color:var(--bad);font-weight:700}
 #lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.shr{display:grid;gap:0}
+.shr .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,9.5em);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.shr .row b{display:block}
+.shr .bar{height:14px;border-radius:7px;background:var(--bg3);position:relative}
+.shr .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--ink)}
+.shr .row.res .bar i{background:repeating-linear-gradient(135deg,var(--rust) 0 4px,transparent 4px 8px);border:1px solid var(--rust)}
+.shr .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.shr .amt span{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+@media(max-width:700px){.shr .row{grid-template-columns:minmax(0,1fr) auto}.shr .bar{grid-column:1/-1;order:3}}
+/* risks */
+#rk{display:grid;gap:0;border-top:2px solid var(--ink)}
+.rkr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 4px;border-bottom:1px solid var(--line)}
+.rkr button{min-height:36px;padding:0 12px}
+.rkr .amt{font:600 22px var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rkr .if{font-size:14px;color:var(--mut)}
+.res-meter{height:18px;border-radius:9px;background:var(--bg3);overflow:hidden;margin:8px 0}
+.res-meter i{display:block;height:100%;background:var(--rust);border-radius:9px 0 0 9px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.rules .card{padding:16px}
+.rules .card b{display:block;margin-bottom:2px}
+/* basis */
+.tag{display:inline-block;font:700 12px var(--body);letter-spacing:.04em;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.me{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.tag.as{background:var(--hl);border-color:var(--rust);color:var(--ink)}
+.tag.de{background:var(--bg3)}
+/* faq */
+#faqtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+#faqq{font:400 16px var(--body);min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);flex:1 1 260px}
+#faq .fq{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+#faq .fq h3{font-size:22px;margin-bottom:4px}
+#faq .fq .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#faq .fq .go button{min-height:34px;font-size:13px}
+#faqn{color:var(--mut);font-size:14px}
+.src{margin:0;padding-left:20px;display:grid;gap:6px}
 #gl dl{margin:0;display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 14px}
 #gl dt{font-weight:600}#gl dd{margin:0;color:var(--mut)}
 @media(max-width:600px){#gl dl{grid-template-columns:minmax(0,1fr)}#gl dd{margin-bottom:8px}}
-footer{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+/* how to read */
 #howto .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 18px;margin-top:10px}
 #howto .it{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
 #howto .sw{height:34px;display:flex;align-items:flex-end;gap:3px}
 #howto .sw i{display:block;flex:1;border-radius:3px 3px 1px 1px}
 #howto .hat{height:34px;border-radius:4px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--mut) 45%,transparent) 0 3px,transparent 3px 7px);border:1px dashed var(--mut)}
-#howto .sl{height:34px;position:relative}#howto .sl::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;border-radius:2px;background:var(--line)}#howto .sl::after{content:"";position:absolute;left:38%;top:8px;width:18px;height:18px;border-radius:50%;background:var(--acc)}
+#howto .sl{height:34px;position:relative}#howto .sl::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;border-radius:2px;background:var(--line)}#howto .sl::after{content:"";position:absolute;left:38%;top:8px;width:18px;height:18px;border-radius:50%;background:var(--ink)}
 #howto .red{height:30px;width:22px;border-radius:4px;background:var(--q2);outline:2px solid var(--bad);outline-offset:1px;margin-left:18px}
 #howto .ticks{display:flex;gap:6px}#howto .ticks .m{width:28px;height:28px;font-size:15px}
 #howto .sum{height:34px;border-radius:8px;background:var(--bg3);border-left:4px solid var(--mut)}
-#howto .sum.va{border-left-color:var(--accink)}
-#howto .dl{height:34px;display:flex;align-items:flex-end;gap:2px;border-top:2px dashed var(--mut)}#howto .dl i{flex:1;background:var(--q3);border-radius:2px 2px 0 0}
+#howto .sum.va{border-left-color:var(--acc)}
+#howto .dl{height:34px;display:flex;align-items:flex-end;gap:2px;border-top:2px dashed var(--mut)}#howto .dl i{flex:1;background:var(--q1);border-radius:2px 2px 0 0}
 #howto .dt{display:flex;gap:2px}#howto .dt i{flex:1;height:12px;border-radius:3px;background:var(--bg3)}#howto .dt i.y{background:var(--q1)}
 .terms{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;margin:6px 0 0;font-size:14px}
 .terms dt{font-weight:600}.terms dd{margin:0;color:var(--mut)}
 @media(max-width:600px){.terms{grid-template-columns:minmax(0,1fr)}.terms dd{margin-bottom:6px}}
-.mock{border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
-.mock .mb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#090a09;color:#ecede6;font:700 15px var(--disp)}
-.mock .mb i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+.mock{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.mock .mb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#14213D;color:#F2EEE4;font:700 15px var(--body)}
+.mock .mb i{width:10px;height:10px;border-radius:50%;background:#7CC4A6;display:inline-block}
 .mock .bd{padding:14px;display:grid;gap:12px}
 .mock .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .mock .qb{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg2);font-size:15px}
@@ -149,32 +231,57 @@ footer{color:var(--mut);font-size:14px}
 .mock .ln{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .mock .ct{flex:none;font:700 12px var(--body);padding:2px 6px;border-radius:5px;background:#1d4d33;color:#8ff0b6}
 .mock .ok{font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
-.mock .call{flex:0 1 auto;max-width:100%;font:600 13px var(--body);background:var(--acc);color:#0a0c0a;padding:2px 9px;border-radius:99px}
+.mock .call{flex:0 1 auto;max-width:100%;font:600 13px var(--body);background:var(--acc);color:var(--bg);padding:2px 9px;border-radius:99px}
 .mock .btns{display:flex;gap:8px;flex-wrap:wrap}.mock .btns span{font:600 14px var(--body);padding:8px 14px;border-radius:99px;border:1px solid var(--line)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:600px){#strip{height:110px}.vt{font-size:13px}#tools{flex-wrap:nowrap;overflow-x:auto}#tools button{flex:none;min-height:40px;padding:0 12px;font-size:14px}html{scroll-padding-top:110px}}
+@media(max-width:600px){#strip{height:110px}.vt{font-size:13px}.brand span{display:none}html{scroll-padding-top:118px}}
+@media print{
+ :root,:root[data-theme]{--bg:#fff;--bg2:#fff;--bg3:#f2efe8;--line:#bdb6a4;--ink:#14213D;--mut:#3E4A5C;color-scheme:light}
+ header.top,#ctl,.skip,#faqtools,.go,#tools,nav{display:none!important}
+ body{font-size:12px}
+ .band{padding-block:18px;break-inside:auto}
+ .card,.gc,.ck,.oc,.mt,.fq,.rkr,.msr,.ql{break-inside:avoid}
+ details>div{display:block}
+ a{color:inherit}
+}
+#ctl>*{min-width:0}
+.pre{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pre button{white-space:normal;text-align:left;max-width:100%}
+
+.fig b small,.gc .big small,.mt b.v small{display:block;font:600 14px var(--body);color:var(--mut)}
+.bdl{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.tb td .bdl,.tb th .bdl,.shr .amt .bdl{text-align:inherit}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="top">
-  <nav class="scroll" aria-label="Sections"><a href="#plan">Plan</a><a href="#checks-s">Checks</a><a href="#sprints">Sprints</a><a href="#outcome">Outcome</a><a href="#money">Money</a><a href="#gl">Words</a></nav>
-  <div id="tools" role="group" aria-label="Open or close every explanation and validation">
+  <div class="topbar">
+    <a class="brand" href="#top">Geopolitical Knowledgebase<span>Twelve-month plan</span></a>
+    <nav class="scroll" id="nav" aria-label="Sections"><a href="#glance">Summary</a><a href="#receive">Sponsor receives</a><a href="#money">Money</a><a href="#try">Try the numbers</a><a href="#sprints">Sprints</a><a href="#checks-s">Checks</a><a href="#outcome">Outcome</a><a href="#risks">Risks</a><a href="#basis">Basis</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
+  </div>
+  <div id="tools" role="group" aria-label="Display options">
+    <span id="mini"><i></i><span id="miniT">Checking the plan…</span></span>
     <button id="exAll">Open all explanations</button>
     <button id="vaAll">Open all validations</button>
     <button id="noAll">Close all</button>
+    <button id="prt" class="pri">Print or save as PDF</button>
   </div>
 </header>
 
-<section class="band" id="plan"><div class="wrap" style="display:grid;gap:18px">
-  <p class="mut">Xyra research AI · built by you with AI agents · Claude Pro · OpenRouter</p>
-  <h1 id="title">24 sprints to six regions, inside $3,740</h1>
+<main id="main">
+<section class="band" id="top"><div class="wrap hero">
+  <div>
+    <p class="eyebrow">Sponsor proposal · twelve-month plan</p>
+    <h1 id="title">Geopolitical Knowledgebase: a research AI that shows its evidence</h1>
+  </div>
+  <p class="lede">Twenty-four two-week sprints take the Geopolitical Knowledgebase from one region to six, inside a hard cap of $4,400. The owner raised it twice on 12 December 2026: from $3,740 to $4,140 for a student pilot and four more test languages, then to $4,400 for students at BUP from week 11, growing to 100 students across campuses, and student-led focus groups. Every number on this page is re-checked live. Open any tick, cross or figure to see the working behind it. All money is shown in dollars and taka, at BDT 125 to the dollar.</p>
   <div><span id="status"><i></i><span id="statusT">Checking the plan…</span></span></div>
   <div class="figs" id="figs"></div>
-  <div class="card" id="howto">
-    <h3>How to read this page</h3>
-    <p>This is your year: 24 two-week sprints and a catch-up week at the end of each quarter, each tied to the $3,740 budget. Nothing is taken on trust. Every tick or cross has a <b>Validation</b> you can open to see the numbers behind it, and every item has an <b>Explanation</b> of why it is in the plan. The buttons at the top open or close all of them at once.</p>
+  <details class="ex"><summary>How to read this page</summary>
+  <div id="howto">
+    <p>Nothing is taken on trust. Every tick or cross has a <b>Validation</b> you can open to see the numbers behind it, and every item has an <b>Explanation</b> of why it is in the plan. The buttons at the top open or close all of them at once, and the top bar always shows whether the plan still passes its checks.</p>
     <div class="lg">
-      <div class="it"><div class="sw"><i style="background:var(--q1);height:70%"></i><i style="background:var(--q2);height:70%"></i><i style="background:var(--q3);height:70%"></i><i style="background:var(--q4);height:70%"></i></div><span>Colour is the quarter: Q1 lime, Q2 teal, Q3 blue, Q4 pink.</span></div>
+      <div class="it"><div class="sw"><i style="background:var(--q1);height:70%"></i><i style="background:var(--q2);height:70%"></i><i style="background:var(--q3);height:70%"></i><i style="background:var(--q4);height:70%"></i></div><span>Colour is the quarter: Q1 blue, Q2 green, Q3 gold, Q4 rust.</span></div>
       <div class="it"><div class="sw"><i style="background:var(--q1);height:30%"></i><i style="background:var(--q1);height:100%"></i><i style="background:var(--q1);height:55%"></i></div><span>Bar height on the timeline is what a sprint spends. Click a bar to open that sprint.</span></div>
       <div class="it"><div class="hat"></div><span>Hatched block: the catch-up week that ends each quarter.</span></div>
       <div class="it"><div class="red"></div><span>Red outline: that sprint fails one of its own checks.</span></div>
@@ -185,11 +292,33 @@ footer{color:var(--mut);font-size:14px}
       <div class="it"><div class="dt"><i class="y"></i><i></i><i class="y"></i><i></i><i></i><i class="y"></i></div><span>Lit squares under an outcome: the sprints that deliver it.</span></div>
       <div class="it"><div class="sl"></div><span>Sliders change two assumptions; every check re-runs at once.</span></div>
     </div>
-  </div>
-  <div class="card">
-    <div id="strip" role="group" aria-label="The year, week by week: bar height is a sprint's spend; a red outline marks a sprint that fails a check"></div>
-    <div id="axis"></div>
-  </div>
+  </div></details>
+</div></section>
+
+<section class="band alt" id="glance"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Summary</p><h2>The plan in one minute</h2><p>Four answers a sponsor asks first. Each opens to its reason and to its working.</p></div>
+  <div class="cards4" id="gcards"></div>
+</div></section>
+
+<section class="band" id="receive"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">What the sponsor receives</p><h2>What arrives, and in which week</h2><p>Every milestone below is something the sponsor can see or decide. The weeks are read from the sprint plan, so if a sprint moves, this list moves with it.</p></div>
+  <div id="ms"></div>
+  <div id="msx"></div>
+</div></section>
+
+<section class="band alt" id="money"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Money</p><h2>Where the money goes</h2><p>Every amount is shown in dollars and in taka. These are the amounts the sprints plan to spend, so they move with the sliders; the budget lines total $3,783. The reserve is held apart, and the cap includes it.</p></div>
+  <div class="card"><div id="shr"></div><div id="shx"></div></div>
+  <h3 style="margin:30px 0 6px">Spend against the cap</h3>
+  <p class="mut" style="margin:0 0 12px">Planned spending builds up sprint by sprint (green). The stepped grey line is what each quarter’s budget allows by its last week; the dashed red line is the cap including the reserve.</p>
+  <div class="card"><svg id="chart" role="img" aria-label="Cumulative planned spend against the quarter budgets and the cap"></svg></div>
+  <div class="card scroll" style="margin-top:14px"><table class="tb" id="tbl"></table></div>
+  <h3 style="margin:30px 0 10px">Each budget line, explained and checked</h3>
+  <div id="lines"></div>
+</div></section>
+
+<section class="band" id="try"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Try the numbers</p><h2>Change an assumption and watch the plan respond</h2><p>Move a slider, or press the stress test. Every check, sprint and outcome below re-runs at once, and the bar at the top shows the result. The stress test deliberately breaks the plan, to show that the checks catch it.</p></div>
   <div class="card">
     <div id="ctl">
       <div>
@@ -212,177 +341,198 @@ footer{color:var(--mut);font-size:14px}
   </div>
 </div></section>
 
-<section class="band" id="checks-s" style="padding-top:0"><div class="wrap">
-  <h2 id="ckT">The plan checks itself</h2>
-  <p class="mut">Ten checks, re-run every time a slider moves. Open a validation to see every number it used.</p>
-  <div id="checks" style="margin-top:12px"></div>
-</div></section>
-
-<section class="band" id="sprints" style="padding-top:0"><div class="wrap">
-  <h2>Every sprint, and what it has to prove</h2>
-  <p class="mut">Click a sprint here or on the timeline. A tick or cross beside each sprint is its own validation. Each quarter ends with a catch-up week for Claude Pro's usage limits, review and the budget check.</p>
-  <div class="two" style="margin-top:14px">
+<section class="band alt" id="sprints"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Sprints</p><h2>Every sprint, and what it has to prove</h2><p>Click a sprint on the timeline or in the list. A tick or cross beside each sprint is its own validation. Each quarter ends with a catch-up week for Claude Pro’s usage limits, review and the budget check.</p></div>
+  <div class="card" style="margin-bottom:16px">
+    <div id="strip" role="group" aria-label="The year, week by week: bar height is a sprint’s spend; a red outline marks a sprint that fails a check"></div>
+    <div id="axis"></div>
+  </div>
+  <div class="two">
     <div class="qcol" id="qlist"></div>
     <div class="card" id="det" aria-live="polite"></div>
   </div>
 </div></section>
 
-<section class="band" id="outcome" style="background:var(--bg2)"><div class="wrap" style="display:grid;gap:18px">
-  <div>
-    <h2 id="outT">What you will have at week 52</h2>
-    <p class="mut">Each figure grows sprint by sprint up to its target (the dashed line). Each outcome below is checked against the plan as the sliders set it.</p>
-  </div>
+<section class="band" id="checks-s"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Proof</p><h2 id="ckT">The plan checks itself</h2><p>Ten checks, re-run every time an assumption changes. Open a validation to see every number it used.</p></div>
+  <div id="checks"></div>
+</div></section>
+
+<section class="band alt" id="outcome"><div class="wrap" style="display:grid;gap:18px">
+  <div class="sechead" style="margin:0"><p class="eyebrow">Outcome</p><h2 id="outT">What the Geopolitical Knowledgebase will be at week 52</h2><p>Each figure grows sprint by sprint up to its target (the dashed line). Each outcome below is checked against the plan as the sliders set it.</p></div>
   <div id="mock"></div>
   <div id="metrics"></div>
   <div id="regions"></div>
-  <p class="small mut" style="margin:0">Region 1 builds on what the base holds now. Regions 2 to 6 are suggestions; you pick them.</p>
+  <p class="small mut" style="margin:0">Region 1 builds on what the base holds now. Regions 2 to 6 are suggestions; the owner picks them.</p>
   <div id="outs"></div>
 </div></section>
 
-<section class="band" id="money"><div class="wrap">
-  <h2>Spend against the cap</h2>
-  <p class="mut">Planned spending builds up sprint by sprint (lime). The stepped line is what each quarter's budget allows by its last week; the dashed line is the $3,740 cap including the reserve.</p>
-  <div class="card" style="margin-top:12px"><svg id="chart" role="img" aria-label="Cumulative planned spend against the quarter budgets and the cap"></svg></div>
-  <div class="card scroll" style="margin-top:14px"><table class="tb" id="tbl"></table></div>
-  <h3 style="margin:22px 0 10px">Each budget line, explained and checked</h3>
-  <div id="lines"></div>
+<section class="band" id="risks"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Risks</p><h2>What could go wrong, and what it costs</h2><p>Seven named risks size the reserve. Press Draw on one to see it taken from the reserve. The reserve pays only for overruns on existing lines, never for new items.</p></div>
+  <div class="card"><div id="rkm"></div><div id="rk"></div><div id="rkx"></div></div>
+  <h3 style="margin:30px 0 10px">Rules that keep it under the cap</h3>
+  <div class="rules" id="rules"></div>
+  <h3 style="margin:30px 0 10px">Choices considered and set aside</h3>
+  <div class="rules" id="alts"></div>
+  <h3 style="margin:30px 0 10px">What is not in this plan</h3>
+  <div id="notin"></div>
 </div></section>
 
-<section class="band" id="gl" style="padding-top:0"><div class="wrap card">
-  <h2>Words used on this page</h2>
-  <dl id="glx"></dl>
+<section class="band alt" id="basis"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Basis</p><h2>What is measured, and what is assumed</h2><p>A figure measured from the owner’s own data is worth more than a planning figure. Each is labelled, with where it comes from and what would replace it.</p></div>
+  <div class="card scroll"><table class="tb" id="basisT"></table></div>
+  <div id="basisx"></div>
 </div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Questions</p><h2>Questions a sponsor may ask</h2><p>Search, or filter by topic. Each answer has its reasoning and its working, and a button that jumps to the part of the page that proves it.</p></div>
+  <div id="faqtools"><input id="faqq" type="search" placeholder="Search the questions, for example salary, data, reserve" aria-label="Search the questions"><span id="faqt" style="display:contents"></span></div>
+  <p id="faqn" aria-live="polite"></p>
+  <div id="faqlist"></div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Sources</p><h2>Where every price and rule comes from</h2><p>Each was read from the vendor’s own page, on the date shown. Prices can change; the plan’s reserve and monthly check exist for that reason.</p></div>
+  <div class="card"><ul class="src" id="src"></ul></div>
+  <div class="card" id="gl" style="margin-top:18px"><h3 style="margin-bottom:10px">Words used on this page</h3><dl id="glx"></dl></div>
+</div></section>
+</main>
 
 <footer class="band"><div class="wrap">
-  <p>Budget source: <code>00_meta/budget-12-months-2026-12.md</code>, costed 2026-12-11 at the measured $0.036 an answer and 5,000 documents. Every model price comes from OpenRouter's own model list, read 2026-12-11; server prices from DigitalOcean's page; data prices from NewsAPI.ai's page. 1 USD = 125 BDT, the budget's planning rate.</p>
-  <p>Assumptions: 3.6 claims per document (the base's current 598 claims from 166 source files); 30 seconds to approve a claim; at most 10 hours a week approving; at least 5 answers a day for each tester; 22 working days a month.</p>
+  <p>Budget source: <code>budgets/budget-12-months-2026-12.md</code>, costed 2026-12-11 at the measured $0.036 an answer and 5,000 documents. Model prices come from OpenRouter’s own model list (read 2026-12-11; the debugging model 2026-12-12), server prices from Hostinger’s page (normal monthly price), data prices from NewsAPI.ai’s page. 1 USD = BDT 125, the budget’s planning rate.</p>
+  <p>Assumptions: 3.6 claims per document (the base’s current 598 claims from 166 source files); 30 seconds to approve a claim; at most 10 hours a week approving; at least 5 answers a day for each tester; 22 working days a month. Measured and assumed figures are listed under Basis.</p>
 </div></footer>
 
 <script>
 {
-const CAP=3740,SUB=3078,RES=662,BDT=125,DEFC=0.036,DEFD=5000,OLDC=0.06,OLDD=25000,B6M=90;
+const CAP=4400,SUB=3783,RES=617,STUW=3,REVW=6,REV=3,SQ=[[20,3],[50,13],[100,13],[100,13]],B5S=[6.48,13.11,24.81,24.81],FG=16,BDT=125,DEFC=0.036,DEFD=5000,OLDC=0.06,OLDD=25000,B6M=90;
 const CPD=3.6,SEC=30,MAXH=10,MINLIM=5,WD=22,TESTERS=10;
-const LN={A:'Claude Pro',B1:'Claim extraction',B2:'Embeddings',B3:'Evaluation',B4:'Your own use',B6:'Test users',F:'OpenRouter fee',C:'Hosting',D:'Paid data',E:'Your salary'};
-const RISKS=[['Answers cost 50% more than $0.036 (a dearer model wins the test, or answers grow longer)',285],['Claude Pro’s limits too tight for a stretch: one month of Claude Max',100],['The data source needs its next plan ($150 a month) for 3 months',180],['The test server needs 4 GB',40],['25% more documents',10],['Haiku’s suggestions fail more often: half the documents, not a quarter, re-run on Claude Sonnet 5.5',15],['Rounding, purchase minimums and the taka moving against the dollar',32]];
-const LX={A:'Anthropic Claude Pro, $200 billed up front for the year ($17 a month). It includes Claude Code, with lower limits than Max; the catch-up weeks absorb the waits. You judged Pro enough, so there is no separate coding agent; one month of Claude Max is held in the reserve.',
- B1:'Claude Haiku 5.5 in batch mode ($0.05 in / $0.25 out per million tokens) reads each saved source and suggests claims with exact quotes. Sources the checker rejects are re-run on Claude Sonnet 5.5 in batch mode ($1 / $5). About 7,000 tokens in and 1,000 out per document (the base averages 4,900 tokens a document): $0.0006 a document; a quarter of documents re-run on Sonnet at $0.012 each adds $0.003, so $0.0036 × 5,000 documents = $18. The pilot in sprint 3 tries 20 versions of the instructions on 40 sources you already hold, on Sonnet: 40 × 20 × $0.012 = $9.60, rounded to $10. Total $28. You approve every claim.',
+const LN={A:'Claude Pro',B1:'Claim extraction',B2:'Embeddings',B3:'Evaluation',B4:'Owner’s own use',B5:'Student pilot',B6:'Test users',G:'Focus groups',F:'OpenRouter fee',C:'Hosting',D:'Paid data',E:'Owner’s salary'};
+const RISKS=[['Answers cost 50% more than $0.036 (a dearer model wins the test, or answers grow longer)',285],['Claude Pro’s limits too tight for a stretch: one month of Claude Max',100],['The data source needs its next plan ($150 a month) for 3 months',180],['25% more documents',10],['Haiku’s suggestions fail more often: half the documents, not a quarter, re-run on Claude Sonnet 5.5',15],['Rounding, purchase minimums and the taka moving against the dollar',27]];
+const LX={A:'Anthropic Claude Pro, $200 billed up front for the year ($17 a month). It includes Claude Code, with lower limits than Max; the catch-up weeks absorb the waits. The owner judged Pro enough, so there is no separate coding agent; one month of Claude Max is held in the reserve.',
+ B1:'Claude Haiku 5.5 in batch mode ($0.05 in / $0.25 out per million tokens) reads each saved source and suggests claims with exact quotes. Sources the checker rejects are re-run on Claude Sonnet 5.5 in batch mode ($1 / $5). About 7,000 tokens in and 1,000 out per document (the base averages 4,900 tokens a document): $0.0006 a document; a quarter of documents re-run on Sonnet at $0.012 each adds $0.003, so $0.0036 × 5,000 documents = $18. The pilot in sprint 3 tries 20 versions of the instructions on 40 sources the base already holds, on Sonnet: 40 × 20 × $0.012 = $9.60, rounded to $10. Total $28. The owner approves every claim.',
  B2:'Qwen3 Embedding 8B ($0.01 per million tokens, multilingual) turns claims and text into numbers that capture meaning, so search finds the right claims. About 28 million tokens embedded three times costs $0.84; the $3 a quarter covers a switch to OpenAI’s dearest embedding model.',
- B3:'The 300-question test. Five models answer (Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Claude Haiku 5.5, DeepSeek V4.1 Flash): $0.102 a question. GPT-6.2 Sol in batch mode marks them, and Claude Sonnet 5.5 marks GPT’s own: $0.013 a mark. A full run is $50; eight runs of different sizes come to $335.',
- B4:'Your own questions. Building and debugging run on free models (OpenRouter’s, 1,000 a day once $10 of credit is bought, and your free Gemini key). Claude Pro cannot pay for the site’s answers: it is a subscription, and the site is billed per answer. Paid answers on Claude Sonnet 5.5, 10 a working day for quality checks: $95 a year.',
+ B3:'The 300-question test. Five models answer (Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Claude Haiku 5.5, DeepSeek V4.1 Flash): $0.102 a question. GPT-6.2 Sol in batch mode marks them, and Claude Sonnet 5.5 marks GPT’s own: $0.013 a mark. A full run is $50; eight runs of different sizes come to $335. From the first run the test also asks 200 questions in Bangla, Burmese, Hindi and Chinese (50 each): 200 × $0.167 = $33.40 a full run, on the five full runs (sprints 4, 6, 12, 18 and 23) $167. The line is $502. The owner checks English and Bangla; Burmese, Hindi and Chinese are checked by volunteer reviewers (see the student pilot) and marked by the grading models until a reviewer is in place.',
+ B5:'The student pilot on Claude Sonnet 5.5 ($0.036 an answer), 3 answers a week each, growing by quarter: 20 international relations students at BUP (Bangladesh University of Professionals, the base campus) from week 11, testing region 1 in Bangla and English; 50 BUP students from several relevant departments in Q2; 100 students from BUP, DU, JU, CU, RU, JnU and other campuses in Q3 and Q4. Three volunteer reviewers, one each for Burmese, Hindi and Chinese, must hold a student email from Myanmar, India or China; they check answers in their language and get 6 answers a week, from Q2. Answers: 20 × 3 × 3 weeks + 50 × 3 × 13 + 100 × 3 × 26 + 3 × 6 × 39 = 10,632 × $0.036 = $382.75, line $383. Its own key has a hard spending limit, so it cannot overrun: if answers cost more, students get fewer. Until a language has its reviewer, answers in it are labelled “not reviewed by a person”.',
+ G:'Four student-led focus groups, one at the end of each quarter (weeks 13, 26, 39 and 52), at BDT 2,000 each for refreshments and printed consent forms ($16 each, $64 in all). A trained student volunteer leads them and the lead researcher is not in the room, so the discussion is independent. A summary, with no names, goes in each quarter report. Between sessions, students talk in a free chat group.',
+ B4:'The owner’s own questions. Building and debugging run on a cheap paid model (DeepSeek V4.1 Flash 1017 through OpenRouter, about $0.0009 an answer; no free models, because their request caps are not affordable). The $5 left after the Sonnet checks buys about 5,500 of these answers, about 21 a working day (estimate: the real number is not measured). Claude Pro cannot pay for the site’s answers: it is a subscription, and the site is billed per answer. Paid answers on Claude Sonnet 5.5, 10 a working day for quality checks: $95 a year.',
  B6:'Up to 10 testers in the final quarter only, once at least two regions are held: $90 a month on Claude Sonnet 5.5, a limit of about 11 answers a day each.',
- F:'OpenRouter charges 5.5% when you buy credits by card ($0.80 minimum per purchase), 5% by crypto. Bringing your own provider keys has no fee, but needs a paid account with each provider; at about $755 of use a year the fee is $43, so one account is simpler.',
- C:'Nothing in Q1 to Q3: your Mac runs the site and the open-source code costs nothing to publish. From week 37: a DigitalOcean server (2 GB, 2 processors, $18 a month, daily backups $5.40) in Singapore or Bangalore, plus a domain (about $15).',
+ F:'OpenRouter charges 5.5% when credits are bought by card ($0.80 minimum per purchase), 5% by crypto. Bringing separate provider keys has no fee, but needs a paid account with each provider; at about $1,123 of use a year the fee is $64, so one account is simpler.',
+ C:'From week 1: a Hostinger KVM 1 server (4 GB memory, 1 processor, weekly backups included) on a 12-month plan paid up front in Q1, at its yearly renewal price of $12.99 a month ($155.88), not the sale price, in India or Malaysia, plus a domain (about $15). It runs the owner’s AI site all year, off the Mac, and the testers’ site from week 40. The week-12 read-only public site stays on a free static host, and the open-source code costs nothing to publish.',
  D:'NewsAPI.ai at $90 a month (5,000 searches, full article text, full archive) from week 27, paid only once its terms allow storing and quoting articles in an AI tool, in writing. If not, free sources (UCDP, GDELT, ReliefWeb, UN documents) and $0. ACLED is ruled out: its terms bar building AI tools on its content.',
- E:'Your salary: BDT 15,000 a month, which is $120 at the budget’s rate of 125 taka to the dollar. $360 a quarter, $1,440 for the year.'};
-const ORL=['B1','B2','B3','B4','B6'],ALL=['A','B1','B2','B3','B4','B6','F','C','D','E'];
+ E:'The owner’s salary: BDT 15,000 a month, which is $120 at the budget’s rate of 125 taka to the dollar. $360 a quarter, $1,440 for the year.'};
+const ORL=['B1','B2','B3','B4','B5','B6'],ALL=['A','B1','B2','B3','B4','B5','B6','F','C','D','E','G'];
 const Q=[
- {n:'Q1',w:'Weeks 1 to 13',u:'You only',c:'var(--q1)',b:{A:200,B1:14.5,B2:3,B3:110,B4:25,B6:0,F:9,C:0,D:0,E:360}},
- {n:'Q2',w:'Weeks 14 to 26',u:'You only',c:'var(--q2)',b:{A:0,B1:4.5,B2:3,B3:65,B4:25,B6:0,F:6,C:0,D:0,E:360}},
- {n:'Q3',w:'Weeks 27 to 39',u:'You only',c:'var(--q3)',b:{A:0,B1:4.5,B2:3,B3:70,B4:25,B6:0,F:6,C:39,D:270,E:360}},
- {n:'Q4',w:'Weeks 40 to 52',u:'Up to 10 testers',c:'var(--q4)',b:{A:0,B1:4.5,B2:3,B3:90,B4:25,B6:270,F:22,C:71,D:270,E:360}}];
+ {n:'Q1',w:'Weeks 1 to 13',u:'Owner; 20 BUP students from week 11',c:'var(--q1)',b:{A:200,B1:14.5,B2:3,B3:176.8,B4:25,B5:6.5,B6:0,F:13,C:171,D:0,E:360,G:16}},
+ {n:'Q2',w:'Weeks 14 to 26',u:'Owner and 50 BUP students',c:'var(--q2)',b:{A:0,B1:4.5,B2:3,B3:98.4,B4:25,B5:78.7,B6:0,F:12,C:0,D:0,E:360,G:16}},
+ {n:'Q3',w:'Weeks 27 to 39',u:'Owner and 100 students, several campuses',c:'var(--q3)',b:{A:0,B1:4.5,B2:3,B3:103.4,B4:25,B5:148.9,B6:0,F:16,C:0,D:270,E:360,G:16}},
+ {n:'Q4',w:'Weeks 40 to 52',u:'100 students and up to 10 testers',c:'var(--q4)',b:{A:0,B1:4.5,B2:3,B3:123.4,B4:25,B5:148.9,B6:270,F:32,C:0,D:270,E:360,G:16}}];
 const RG=['The Rohingya crisis, Myanmar and the Bay of Bengal','India and Bangladesh: borders, rivers and trade','China in South and Southeast Asia','Pakistan and Afghanistan','South China Sea and ASEAN','Indian Ocean and the Gulf'];
-const T={B4:100/24,E:60},U={B6:45,C:11.7};
+const T={B4:100/24,E:60},U={B6:45};
 /* sprint amounts are at the budget's rates ($0.036 an answer, 5,000 documents) and scale with the sliders */
 const S=[
- {t:'Send every AI request through OpenRouter',w:'Everything else costs money through OpenRouter. A spending limit on each budget line is what makes the cap hold, so this comes first.',g:['The site asks its AI questions through OpenRouter instead of Gemini and Groq (the change is in serve.py)','A fixed list of approved AI models, ranked as today (the allow-list)','A separate spending limit for each budget line (one API key each)','The cost of every answer written into the chat log','Free models set up for building and debugging, so paid answers are kept for quality checks'],k:'A question is answered through OpenRouter, its cost shows in the log, and a budget line stops working once its limit is reached',s:{A:200,...T},d:[],o:['or']},
- {t:'Move the base into one searchable store, and publish the code',w:'Six regions will not fit in today’s spreadsheet files, and you decided the code is open source until the end of Q3, so the first public release comes early.',g:['Claims, sources, people and regions kept in one file the site can search quickly (an SQLite database)','Every existing claim and source moved across with the same ID numbers','Search finds claims by meaning as well as by exact words (vector search, using embeddings from Qwen3 Embedding 8B)','The code published as open source, without third-party texts, keys or your chat log'],k:'The old and the new search pick the same best claims for the existing test questions, and the public code holds no third-party text or key',s:{B2:1.5,...T},d:[1],o:['eng','oss']},
- {t:'Make region a setting, and try AI-suggested claims',w:'The site must stop assuming one crisis, and AI-suggested claims must be proven safe on sources you already know before they touch new ones.',g:['Each region gets its own perspectives, places and word list by changing a setting, not the code','Claude Haiku 5.5 reads a source and suggests claims, each with its exact quote (in batch mode, at half price)','Any suggested quote not found word for word in the saved source is thrown out (by the checker), and that source is re-run on Claude Sonnet 5.5','You accept, edit or reject every suggested claim in one list (the approval queue)'],k:'Tried on 40 sources you already hold: no claim can be cited before you approve it, and the checker finds 0 errors',s:{B1:10,...T},pl:10,d:[2],o:['eng','chk']},
- {t:'Build the 300-question test',w:'Without a fixed set of test questions, choosing models and judging fixes are guesses. The test turns them into scores.',g:['300 test questions: ones the base answers, partly answers or cannot answer, comparisons, and trick questions','Five models answer: Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Claude Haiku 5.5, DeepSeek V4.1 Flash','GPT-6.2 Sol marks each answer, and Claude Sonnet 5.5 marks GPT’s own, so no model marks itself (the grading model); you spot-check the marking','A score sheet for each model: claims cited, numbers traced to their source, sentences held back, verdict given, cost'],k:'The test runs without you and produces a score sheet for each model',s:{B3:50,...T},d:[1],o:['eval']},
- {t:'Region 1: find sources and suggest claims',w:'Region 1 widens the Rohingya base you already hold (598 claims) to Myanmar and the Bay of Bengal, with the Rohingya camps in Bangladesh at its centre. It comes first because sources, perspectives and checks already exist for part of it, so any fault in the new process shows up against material you know.',g:['A list of sources for the region beyond the Rohingya crisis','You approve each download before it is saved and recorded, as now','The AI suggests claims from the new sources','You approve claims in the list'],k:'Every new claim has its exact quote and where it sits in the source, and the checker finds 0 errors',s:{B1:2.25,B2:1,...T},d:[3],o:['reg','chk']},
- {t:'Finish region 1, choose the main AI model and put region 1 online',w:'Closes region 1, picks the model the rest of the year runs on, by score and by price, and gives your sponsor something public to see in week 12.',g:['Finish approving; write the region’s pages and perspectives','Run the 300-question test again, with region 1 questions added','Choose the model with the best quality for its price as the default (the budget assumes Claude Sonnet 5.5 at $0.036 an answer)','Publish region 1 as a read-only public site: its perspectives, places and evidence with short quotes, no AI answers, on a free host for plain web pages (a static site on GitHub Pages or Cloudflare Pages)'],k:'Region 1 passes the checker, the chosen model is recorded with its scores and its cost per answer, and the read-only site of region 1 is public',s:{B1:2.25,B3:60,...T},d:[4,5],o:['reg','eval','chk','pub'],r:0},
- {t:'Tester accounts and daily limits',w:'Built now so you can try them alone for two quarters. No tester is invited until week 40, so this costs nothing in test-user answers.',g:['Testers sign in with an invite code you hand out, so no email service is needed','Invitation only: you add testers, at most 10','A daily answer limit for each tester, set from the budget','Each tester’s questions recorded under their own account'],k:'An 11th invitation is refused, and an account that reaches the daily limit is told why',s:{...T},d:[6],o:['users']},
+ {t:'Send every AI request through OpenRouter',w:'Everything else costs money through OpenRouter. A spending limit on each budget line is what makes the cap hold, so this comes first.',g:['The site asks its AI questions through OpenRouter instead of Gemini and Groq (the change is in serve.py)','A fixed list of approved AI models, ranked as today (the allow-list)','A separate spending limit for each budget line (one API key each)','The cost of every answer written into the chat log','A cheap paid model set up for building and debugging, so Sonnet answers are kept for quality checks','Rent the server for the year: Hostinger KVM 1, 4 GB memory, $155.88 paid up front for 12 months (the yearly renewal price), weekly backups included, plus a domain (about $15); the site moves off the Mac onto it, for the owner only'],k:'A question is answered through OpenRouter on the rented server, its cost shows in the log, and a budget line stops working once its limit is reached',s:{A:200,C:171,...T},d:[],o:['or'],sv:1},
+ {t:'Move the base into one searchable store, and publish the code',w:'Six regions will not fit in today’s spreadsheet files, and the owner decided the code is open source until the end of Q3, so the first public release comes early.',g:['Claims, sources, people and regions kept in one file the site can search quickly (an SQLite database)','Every existing claim and source moved across with the same ID numbers','Search finds claims by meaning as well as by exact words (vector search, using embeddings from Qwen3 Embedding 8B)','The code published as open source, without third-party texts, keys or the owner’s chat log','Published from a new public repository with a fresh history: only the code (site/ and tools/) and the evidence rules are copied in. The existing private repository is never made public, because its history holds all 166 saved third-party source files','Before the first push, a scan of the new repository for source files, keys and the chat log'],k:'The old and the new search pick the same best claims for the existing test questions, and the public repository, history included, holds no third-party text or key',s:{B2:1.5,...T},d:[1],o:['eng','oss']},
+ {t:'Make region a setting, and try AI-suggested claims',w:'The site must stop assuming one crisis, and AI-suggested claims must be proven safe on sources already known before they touch new ones.',g:['Each region gets its own perspectives, places and word list by changing a setting, not the code','Claude Haiku 5.5 reads a source and suggests claims, each with its exact quote (in batch mode, at half price)','Any suggested quote not found word for word in the saved source is thrown out (by the checker), and that source is re-run on Claude Sonnet 5.5','The owner accepts, edits or rejects every suggested claim in one list (the approval queue)'],k:'Tried on 40 sources already held: no claim can be cited before the owner approves it, and the checker finds 0 errors',s:{B1:10,...T},pl:10,d:[2],o:['eng','chk']},
+ {t:'Build the 300-question test',w:'Without a fixed set of test questions, choosing models and judging fixes are guesses. The test turns them into scores.',g:['300 test questions: ones the base answers, partly answers or cannot answer, comparisons, and trick questions','Five models answer: Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Claude Haiku 5.5, DeepSeek V4.1 Flash','GPT-6.2 Sol marks each answer, and Claude Sonnet 5.5 marks GPT’s own, so no model marks itself (the grading model); the owner spot-checks the marking','A score sheet for each model: claims cited, numbers traced to their source, sentences held back, verdict given, cost','200 more questions, 50 each in Bangla, Burmese, Hindi and Chinese, so answers in those languages are measured too ($33.40 a full run)'],k:'The test runs without manual work and produces a score sheet for each model and each of the five languages',s:{B3:83.4,...T},d:[1],o:['eval']},
+ {t:'Region 1: find sources and suggest claims',w:'Region 1 widens the Rohingya base already held (598 claims) to Myanmar and the Bay of Bengal, with the Rohingya camps in Bangladesh at its centre. It comes first because sources, perspectives and checks already exist for part of it, so any fault in the new process shows up against material already known.',g:['A list of sources for the region beyond the Rohingya crisis','The owner approves each download before it is saved and recorded, as now','The AI suggests claims from the new sources','The owner approves claims in the list'],k:'Every new claim has its exact quote and where it sits in the source, and the checker finds 0 errors',s:{B1:2.25,B2:1,...T},d:[3],o:['reg','chk']},
+ {t:'Finish region 1, choose the main AI model and put region 1 online',w:'Closes region 1, picks the model the rest of the year runs on, by score and by price, and gives the sponsor something public to see in week 12.',g:['Finish approving; write the region’s pages and perspectives','Run the 300-question test again, with region 1 questions added','Choose the model with the best quality for its price as the default (the budget assumes Claude Sonnet 5.5 at $0.036 an answer)','Publish region 1 as a read-only public site: its perspectives, places and evidence with short quotes, no chat box, on a free host for plain web pages (a static site on GitHub Pages or Cloudflare Pages)','Its front page says what it is: the checked evidence the analyst answers from, each claim with its quote and where it was found, and each side’s view of an issue side by side','Build the public pages without the chat box: the AI analyst stays on the rented server for the owner and the students','Open the analyst to 20 international relations students at BUP from week 11, by invite code (no email service needed), 3 answers a week each, region 1 in Bangla and English; only approved claims can be cited','Before they start: written permission from BUP’s international relations department, and a consent form for every student who joins a focus group or whose questions may be published','Start a free chat group for the students, and train a student volunteer to lead the first focus group in week 13'],k:'Region 1 passes the checker, the chosen model is recorded with its scores and its cost per answer, and the read-only site of region 1 is public with no chat box and no call to any AI model; 20 BUP students are signed in, and a 21st invite code is refused',s:{B1:2.25,B3:93.4,...T},d:[4,5],o:['reg','eval','chk','pub'],r:0},
+ {t:'University sign-in for more campuses, tester accounts, and students’ questions on the public site',w:'Q2 grows to 50 BUP students (by invite code, from week 14), and Q3 opens to 100 students from several campuses, so sign-in by university email is built now. Tester accounts are built at the same time; no tester is invited until week 40. The public site starts showing real questions students asked, so visitors see what the analyst does, not just its evidence.',g:['Publish on the public site a first set of real questions BUP students asked, each with the analyst’s answer and its evidence, as fixed pages (no chat box): chosen and checked by the lead researcher, only with the student’s consent, no names; more added at each end-of-quarter release','Raise the BUP group to 50 students from several relevant departments, by invite code, from week 14','Students sign in with a university email (BUP, DU, JU, CU, RU, JnU and other public universities), 3 answers a week each, ready for Q3','Three volunteer reviewers, one each for Burmese, Hindi and Chinese, each holding a student email from Myanmar, India or China: 6 answers a week each, and they check answers in their language','Answers in a language with no reviewer yet are labelled “not reviewed by a person”','Testers sign in with an invite code the owner hands out; invitation only, at most 10, with a daily answer limit set from the budget','Each person’s questions recorded under their own account'],k:'A 51st student is refused until Q3 and a 101st after it, an 11th tester is refused, a student who reaches the weekly limit is told why, and the public site shows the first answered student questions with their evidence and no names',s:{...T},d:[6],o:['users']},
  {t:'Saved research',w:'Researchers keep and reuse their work. Downloads keep every citation, so nothing becomes unsourced once it leaves the site.',g:['Notebooks: save answers, claims and notes','Download a notebook as a plain text file that keeps every citation and quote (Markdown)','Let another account read a notebook without changing it'],k:'A downloaded notebook keeps every claim number and its exact quote',s:{...T},d:[7],o:['save']},
- {t:'Region 2: sources, suggested claims, approval',w:'Region 2, India and Bangladesh, comes next because India is Bangladesh’s largest neighbour: borders, shared rivers and trade touch much of region 1. With it finished, your rule that testers come only after two regions is met by week 18.',g:['Find sources; you approve each download and it is recorded','The AI suggests claims; you approve them','Write the region’s pages and perspectives'],k:'Region 2 passes the checker with 0 errors',s:{B1:2.25,B2:1.5,...T},d:[3],o:['reg','chk'],r:1},
+ {t:'Region 2: sources, suggested claims, approval',w:'Region 2, India and Bangladesh, comes next because India is Bangladesh’s largest neighbour: borders, shared rivers and trade touch much of region 1. With it finished, the rule that testers come only after two regions is met by week 19.',g:['Find sources; the owner approves each download and it is recorded','The AI suggests claims; the owner approves them','Write the region’s pages and perspectives'],k:'Region 2 passes the checker with 0 errors',s:{B1:2.25,B2:1.5,...T},d:[3],o:['reg','chk'],r:1},
  {t:'Fix what the 300-question test found',w:'The test finds weaknesses before any tester does. The likelihood-versus-confidence slip seen on 11 December is fixed here.',g:['Sort and fix the weakest answers from the test','The site’s own answer check (the verifier) flags a likelihood written as a confidence, such as “almost certain (90%+ confidence)”','The first words of an answer appear within 5 seconds','A targeted rerun of 150 questions on the main model'],k:'Every problem the test found is fixed, or written down with the reason it was not',s:{B3:15,...T},d:[4,7],o:['eval']},
- {t:'Region 3: sources, suggested claims, approval',w:'Region 3, China in South and Southeast Asia, comes after regions 1 and 2 because China already runs through both (Myanmar, and a China position card in the base). Holding it third lets its claims connect to two regions at once.',g:['Find sources; you approve each download and it is recorded','The AI suggests claims; you approve them','Write the region’s pages and perspectives'],k:'Region 3 passes the checker with 0 errors',s:{B1:2.25,B2:1,...T},d:[3],o:['reg','chk'],r:2},
- {t:'End-of-quarter release',w:'Proves nothing got worse, that your Mac copy can be rebuilt, and that the public code is still clean, before Q3 adds paid data.',g:['Run the 300-question test again on regions 1 to 3 and any new models','An automatic copy of everything every night, and a practice rebuild from it on another folder or machine (backups and restore)','Check the public code again: no third-party texts, keys or chat log'],k:'Rebuilding from the nightly copy gives a working site, and test scores are no worse than in Q1',s:{B3:50,...T},d:[6,10],o:['eval','oss']},
- {t:'Choose and connect the paid data source',w:'One paid source fits the budget: NewsAPI.ai at $90 a month (full article text, full archive). Its terms must allow storing articles and quoting them in an AI tool, in writing, before any money is spent.',g:['Compare NewsAPI.ai against the gaps the test found, using its free 2,000-search trial','Ask NewsAPI.ai, in writing, whether storing articles and quoting them in an AI tool is allowed (the licence)','If yes: subscribe to the $90 plan. If no: use free, openly licensed sources instead (UCDP, GDELT, ReliefWeb, UN documents) and spend nothing','Its items arrive as sources, and become claims only after you approve them'],k:'Written terms that allow AI use are on file before the first payment, and the first items reach your approval list',s:{D:45,...T},d:[3],o:['data']},
- {t:'Region 4: sources, suggested claims, approval',w:'Region 4, Pakistan and Afghanistan, is the first region that does not border region 1. It proves the site works for any region, not just neighbours of the first, and it is the first to use the paid data source chosen in sprint 13.',g:['Find sources; you approve each download and it is recorded','The AI suggests claims, including from the paid source; you approve them','Write the region’s pages and perspectives'],k:'Region 4 passes the checker with 0 errors',s:{B1:2.25,B2:1.5,D:45,...T},d:[13],o:['reg','chk'],r:3},
+ {t:'Region 3: sources, suggested claims, approval',w:'Region 3, China in South and Southeast Asia, comes after regions 1 and 2 because China already runs through both (Myanmar, and a China position card in the base). Holding it third lets its claims connect to two regions at once.',g:['Find sources; the owner approves each download and it is recorded','The AI suggests claims; the owner approves them','Write the region’s pages and perspectives'],k:'Region 3 passes the checker with 0 errors',s:{B1:2.25,B2:1,...T},d:[3],o:['reg','chk'],r:2},
+ {t:'End-of-quarter release',w:'Proves nothing got worse, that the Mac copy can be rebuilt, and that the public code is still clean, before Q3 adds paid data and 100 students.',g:['A load check: the server answers 100 students asking at once without failing (Q3 opens to 100 students)','Run the 300-question test again on regions 1 to 3 and any new models','An automatic copy of everything every night, and a practice rebuild from it on another folder or machine (backups and restore)','Check the public code again: no third-party texts, keys or chat log'],k:'Rebuilding from the nightly copy gives a working site, and test scores are no worse than in Q1',s:{B3:83.4,...T},d:[6,10],o:['eval','oss']},
+ {t:'Choose and connect the paid data source; open to 100 students',w:'One paid source fits the budget: NewsAPI.ai at $90 a month (full article text, full archive). Its terms must allow storing articles and quoting them in an AI tool, in writing, before any money is spent.',g:['Compare NewsAPI.ai against the gaps the test found, using its free 2,000-search trial','Ask NewsAPI.ai, in writing, whether storing articles and quoting them in an AI tool is allowed (the licence)','If yes: subscribe to the $90 plan. If no: use free, openly licensed sources instead (UCDP, GDELT, ReliefWeb, UN documents) and spend nothing','Its items arrive as sources, and become claims only after the owner approves them','Open the analyst to 100 students from BUP, DU, JU, CU, RU, JnU and other campuses, by university email, from week 27'],k:'Written terms that allow AI use are on file before the first payment, and the first items reach the owner’s approval list',s:{D:45,...T},d:[3],o:['data']},
+ {t:'Region 4: sources, suggested claims, approval',w:'Region 4, Pakistan and Afghanistan, is the first region that does not border region 1. It proves the site works for any region, not just neighbours of the first, and it is the first to use the paid data source chosen in sprint 13.',g:['Find sources; the owner approves each download and it is recorded','The AI suggests claims, including from the paid source; the owner approves them','Write the region’s pages and perspectives'],k:'Region 4 passes the checker with 0 errors',s:{B1:2.25,B2:1.5,D:45,...T},d:[13],o:['reg','chk'],r:3},
  {t:'Questions across regions',w:'With four regions held, questions that cross regions become possible. This is what makes it one geopolitical tool rather than six separate ones.',g:['Compare view: one question answered for several regions side by side','Connect view: link claims from different regions','One timeline across all regions'],k:'A question naming several regions cites claims from every region it names',s:{D:45,...T},d:[11],o:['eng']},
- {t:'Region 5: sources, suggested claims, approval',w:'Region 5, the South China Sea and ASEAN, adds sea disputes and a regional bloc. ASEAN already appears in Myanmar’s story and China is held from region 3, so questions across regions get richer.',g:['Find sources; you approve each download and it is recorded','The AI suggests claims; you approve them','Write the region’s pages and perspectives'],k:'Region 5 passes the checker with 0 errors',s:{B1:2.25,B2:1,D:45,...T},d:[13],o:['reg','chk'],r:4},
- {t:'Cost and speed',w:'Checks the real cost of an answer against the $0.036 the budget assumes, while there is still time to adjust before testers arrive.',g:['You see the cost of each answer by model','Evidence used again is kept ready instead of being paid for twice (a cache)','The 300-question test on the two cheapest models that scored well, to see if one can replace the main model'],k:'The average answer costs no more than the budgeted rate',s:{B3:20,D:45,...T},d:[1],o:['cap']},
- {t:'End-of-quarter release; set up the testers’ server',w:'Testers arrive in week 40, so their server is rented and proven a month early. Q3 is also the end of the open-source period you set.',g:['Run the 300-question test again on regions 1 to 5 and any new models','Rent a server for testers: DigitalOcean, 2 GB memory, 2 processors, $18 a month plus $5.40 for daily backups, in Singapore or Bangalore (the test server)','Put the site on it and practise a rebuild from its backup','A domain name for testers (about $15 a year)','Decide what stays open source after Q3, and check the public code one last time'],k:'The site runs on the server, a rebuild from backup works, and scores are no worse than in Q2',s:{B3:50,D:45,C:38.4,...T},d:[12],o:['eval','host','oss']},
- {t:'Region 6 sources; invite the testers',w:'Region 6, the Indian Ocean and the Gulf, covers sea lanes, labour migration and the OIC (an OIC and Gulf position card is in the base). It comes last because it draws on all five earlier regions. Testers are invited in week 40, with five regions held.',g:['Invite up to 10 testers with invite codes','Find sources; you approve each download and it is recorded','The AI suggests claims; start approving'],k:'Testers can sign in on the server, and every new claim has its exact quote and where it sits in the source',s:{B1:2.25,B2:1.5,D:45,...T,...U},d:[13,18],o:['reg','users']},
+ {t:'Region 5: sources, suggested claims, approval',w:'Region 5, the South China Sea and ASEAN, adds sea disputes and a regional bloc. ASEAN already appears in Myanmar’s story and China is held from region 3, so questions across regions get richer.',g:['Find sources; the owner approves each download and it is recorded','The AI suggests claims; the owner approves them','Write the region’s pages and perspectives'],k:'Region 5 passes the checker with 0 errors',s:{B1:2.25,B2:1,D:45,...T},d:[13],o:['reg','chk'],r:4},
+ {t:'Cost and speed',w:'Checks the real cost of an answer against the $0.036 the budget assumes, while there is still time to adjust before testers arrive.',g:['The cost of each answer is shown by model','Evidence used again is kept ready instead of being paid for twice (a cache)','The 300-question test on the two cheapest models that scored well, to see if one can replace the main model; open-weight models are among the candidates (for example DeepSeek V4 Pro or GLM-5.3, about $0.009 to $0.016 an answer)','An open-weight model becomes the main model only if it scores at least as well as Claude Sonnet 5.5 overall, in each of the five languages and on the region 3 questions (China in South and Southeast Asia), where a slant would show'],k:'The average answer costs no more than the budgeted rate, and the main model for Q4 is recorded with its scores',s:{B3:20,D:45,...T},d:[1],o:['cap']},
+ {t:'End-of-quarter release; get the server ready for testers',w:'Testers arrive in week 40, so the server, running since sprint 1, is made ready for them and its restore proven a month early. Q3 is also the end of the open-source period the owner set.',g:['Run the 300-question test again on regions 1 to 5 and any new models','Make the server (rented in sprint 1) ready for testers: room for their accounts and their daily limits','Practise a rebuild from the server’s backup','Point the testers’ web address (the domain bought in sprint 1) at it','Decide what stays open source after Q3, and check the public code one last time'],k:'The site runs on the server, a rebuild from backup works, and scores are no worse than in Q2',s:{B3:83.4,D:45,...T},d:[12],o:['eval','host','oss']},
+ {t:'Region 6 sources; invite the testers',w:'Region 6, the Indian Ocean and the Gulf, covers sea lanes, labour migration and the OIC (an OIC and Gulf position card is in the base). It comes last because it draws on all five earlier regions. Testers are invited in week 40, with five regions held.',g:['Invite up to 10 testers with invite codes','Find sources; the owner approves each download and it is recorded','The AI suggests claims; start approving'],k:'Testers can sign in on the server, and every new claim has its exact quote and where it sits in the source',s:{B1:2.25,B2:1.5,D:45,...T,...U},d:[13,18],o:['reg','users']},
  {t:'Finish region 6 and fill gaps',w:'Closes region 6 and spends the rest of the sprint on gaps the 300-question test found in regions 1 to 5, so the full check in sprint 22 runs on finished work.',g:['Finish approving and write region 6’s pages','Fill the gaps the test found in regions 1 to 5'],k:'Region 6 passes the checker with 0 errors',s:{B1:2.25,B2:1,D:45,...T,...U},d:[19],o:['reg','chk'],r:5},
  {t:'Make the testers’ server dependable; first tester feedback',w:'Testers find what the test cannot. Their first round of feedback is sorted while the server is hardened.',g:['An email alert whenever the site breaks (error tracking, free plan)','A cap on how many requests anyone can send each minute (rate limits)','Practise rebuilding from the backup again','Sort and fix what testers report'],k:'A deliberate fault sends an alert, the practice rebuild works, and every tester report is fixed or written down with a reason',s:{D:45,...T,...U},d:[18,19],o:['host']},
  {t:'Full evidence check',w:'The evidence rules hold only if the checker passes everywhere after all region work is finished.',g:['Run the checker (tools/check.py) on every page of every region','Fix every error, and list the warnings','Rewrite the page that explains the evidence rules (the Method page) for six regions'],k:'The checker finds 0 errors across all regions',s:{B3:20,D:45,...T,...U},d:[20],o:['chk']},
- {t:'Final 300-question test',w:'The final scores decide the main model for year 2.',g:['Run the full test on every region and on seven models available then','Choose the main model for year 2'],k:'The score sheet is saved in the 00_meta folder, with every number taken from the logs',s:{B3:70,D:45,...T,...U},d:[22],o:['eval']},
+ {t:'Final 300-question test',w:'The final scores decide the main model for year 2.',g:['Run the full test on every region and on seven models available then, at least two of them open-weight','Choose the main model for year 2'],k:'The score sheet is saved in the 00_meta folder, with every number taken from the logs',s:{B3:103.4,D:45,...T,...U},d:[22],o:['eval']},
  {t:'Year-end review',w:'Turns the year’s logs into a decision about year 2, including whether to open it to the public.',g:['Spending against the cap, line by line','What testers used and asked for','A plan for year 2'],k:'A written review in the 00_meta folder, with every figure taken from the logs',s:{D:45,...T,...U},d:[23],o:['cap']}];
 const OUT=[
- {id:'or',t:'Every AI request goes through OpenRouter, with a spending limit on each budget line',x:'One gateway for every model call, yours and testers’, with a limit per budget line, so no line can overspend without you seeing it.'},
+ {id:'or',t:'Every AI request goes through OpenRouter, with a spending limit on each budget line',x:'One gateway for every model call, the owner’s and testers’, with a limit per budget line, so no line can overspend without the owner seeing it.'},
  {id:'eng',t:'One engine for any region, with questions across regions',x:'Region is a setting, not something written into the code. A researcher can ask about one region or compare several in one answer.'},
- {id:'reg',t:'Six region clusters held to the evidence rules',x:'For each region: sources saved and registered, claims quoted word for word with a locator, and every claim approved by you.'},
+ {id:'reg',t:'Six region clusters held to the evidence rules',x:'For each region: sources saved and registered, claims quoted word for word with a locator, and every claim approved by the owner.'},
  {id:'chk',t:'Evidence checker at 0 errors on every page, run after the last region',x:'tools/check.py passes with 0 errors across all regions. Running it after the last region work is what makes the result mean something.'},
  {id:'eval',t:'The main AI model chosen by a 300-question test, rerun every quarter',x:'Model choice rests on scores, not impressions, and every quarter shows whether anything got worse.'},
- {id:'users',t:'Up to 10 test users in the final quarter, with accounts and a useful daily limit',x:'Invited testers only, each with a sign-in and a daily limit large enough for real research. As you decided, nobody but you uses it before week 40, and testers come only after at least two regions are held.'},
+ {id:'users',t:'Students from week 11, growing to 100 across campuses, and up to 10 test users in the final quarter',x:'Students come first (owner, 12 December 2026): 20 international relations students at BUP from week 11, 50 BUP students in Q2, 100 students from BUP, DU, JU, CU, RU, JnU and other campuses in Q3 and Q4, 3 answers a week each. They form a community in a free chat group, and four student-led focus groups, without the lead researcher in the room, report what they think each quarter. Volunteer reviewers check Burmese, Hindi and Chinese. Invited testers (researchers and journalists) join in week 40, only after at least two regions are held.'},
  {id:'save',t:'Saved research: notebooks and exports that keep every citation',x:'Testers can keep their work and take it elsewhere without losing a single claim id or quote.'},
- {id:'data',t:'One paid data source, connected only after its licence is checked',x:'Its licence must allow use with AI, in writing, before any money is spent. Its items enter as sources and become claims only after your approval.'},
- {id:'host',t:'A testers’ server with backups and a tested restore, from week 37',x:'Backups that have never been restored are a hope, not a backup. The restore is drilled on the server twice, and once earlier on your Mac copy.'},
- {id:'cap',t:'The year ends inside the $3,740 cap',x:'The cap cannot be raised. Overruns can only come from the $662 reserve, which is sized by named risks.'},
- {id:'pub',t:'Region 1 is public as a read-only site by week 12, at no cost',x:'Promised to the sponsor so they see real work in the first quarter. The site shows region 1’s perspectives, places and evidence with short quotes and where each was found. It gives no AI answers, so it costs nothing in model use, and plain web pages can be hosted free. Whole source texts stay private.'},
- {id:'oss',t:'The code is open source until the end of Q3, with nothing in it that must stay private',x:'You decided the code is open source until Q3 finishes. Only the code goes public: never third-party texts (most saved sources are copyrighted articles and reports), keys or your chat log.'}];
+ {id:'data',t:'One paid data source, connected only after its licence is checked',x:'Its licence must allow use with AI, in writing, before any money is spent. Its items enter as sources and become claims only after the owner’s approval.'},
+ {id:'host',t:'A server with backups from week 1, and a tested restore before testers arrive',x:'Backups that have never been restored are a hope, not a backup. The restore is drilled on the server twice, and once earlier on the owner’s Mac copy.'},
+ {id:'cap',t:'The year ends inside the $4,400 cap',x:'The owner raised it twice on 12 December 2026: from $3,740 to $4,140 for a student pilot and four more test languages, then to $4,400 for students at BUP from week 11, growing to 100 students across campuses, and student-led focus groups. Overruns can only come from the $617 reserve, which is sized by named risks.'},
+ {id:'pub',t:'Region 1 is public as a read-only site by week 12, at no cost',x:'Promised to the sponsor so they see real work in the first quarter. The site shows region 1’s perspectives, places and evidence with short quotes and where each was found, framed as the checked evidence the analyst answers from. It has no chat box, so it costs nothing in model use, and plain web pages can be hosted free. Each later region joins it as soon as it passes the checker (owner, 12 December 2026), so by the end of each quarter it holds 1, 3, 5 and then 6 regions. From sprint 7 it also shows real questions BUP students asked, with the analyst’s answer and evidence, chosen and checked by the lead researcher, with each student’s consent and no names: answers already paid for. Whole source texts stay private.'},
+ {id:'oss',t:'The code is open source until the end of Q3, with nothing in it that must stay private',x:'The owner decided the code is open source until Q3 finishes. Only the code goes public: never third-party texts (most saved sources are copyrighted articles and reports), keys or the owner’s chat log. It goes out from a new repository with a fresh history, because the private one holds every saved source in its history.'}];
 const CKX=[
  'A plan that does not fit the calendar slips. Two-week sprints plus one catch-up week per quarter must fill exactly one year.',
  'A sprint that needs something built later cannot start. Each sprint lists what it needs, and all of it must come earlier.',
  'OpenRouter credits are loaded one quarter at a time. A quarter that overspends has to borrow from the reserve.',
  'Each OpenRouter key has its own limit. A line that overspends stops working in the middle of a quarter.',
- 'OpenRouter adds about 5.5% when you buy credits. If the fee line is short, the credits run out early.',
- 'You decided testers come only in the final quarter, and only once at least two regions are held. Any tester spending before week 40 would break that.',
+ 'OpenRouter adds about 5.5% when credits are bought. If the fee line is short, the credits run out early.',
+ 'The owner decided testers come only in the final quarter, and only once at least two regions are held. Any tester spending before week 40 would break that.',
  'Ten testers share $90 a month, so each gets a daily limit. Why at least 5 a day: following one line of research takes several linked questions, and under 5 a tester cannot finish one. Why 22 days: the working days in a typical month. Both are planning assumptions, not measurements; the cost of an answer comes from the slider.',
- 'Every claim needs your approval before it can be cited, and you are also the only builder. Why 3.6 claims a document: the base holds 598 claims from 166 source files today (measured). Why 30 seconds a claim: reading one claim beside its quote and accepting it; hard ones take longer, easy ones less (assumed). Why 10 hours a week: a quarter of a 40-hour week, leaving the rest for building and testing (assumed). Documents are shared between sprints in proportion to each sprint\u2019s part of the extraction budget.',
- 'The cap cannot be raised. Overruns can only come from the reserve.',
+ 'Every claim needs the owner’s approval before it can be cited, and the owner is also the only builder. Why 3.6 claims a document: the base holds 598 claims from 166 source files today (measured). Why 30 seconds a claim: reading one claim beside its quote and accepting it; hard ones take longer, easy ones less (assumed). Why 10 hours a week: a quarter of a 40-hour week, leaving the rest for building and testing (assumed). Documents are shared between sprints in proportion to each sprint\u2019s part of the extraction budget.',
+ 'The owner raised it twice on 12 December 2026: from $3,740 to $4,140 for a student pilot and four more test languages, then to $4,400 for students at BUP from week 11, growing to 100 students across campuses, and student-led focus groups. Overruns can only come from the reserve.',
  'An investor will ask where the reserve comes from. Here it is the sum of named risks, each with its own amount, not a flat percentage.'];
 const GL=[
- ['Claim','One fact from a saved source, with its exact quote and where it is in the source. Only claims you have approved can be cited.',['claim']],
- ['Claim extraction','A cheap AI model reads a saved source and proposes claims with exact quotes; the checker and you decide what stays.',['extraction']],
- ['Approval queue','The list of proposed claims you accept, edit or reject.',['approval','approve']],
+ ['Claim','One fact from a saved source, with its exact quote and where it is in the source. Only approved claims can be cited.',['claim']],
+ ['Claim extraction','A cheap AI model reads a saved source and proposes claims with exact quotes; the checker and the owner decide what stays.',['extraction']],
+ ['Approval queue','The list of proposed claims the owner accepts, edits or rejects.',['approval','approve']],
  ['Checker','tools/check.py, a program that confirms every cited claim exists, every quote appears word for word in the saved source, and no grade is inflated.',['checker','check.py']],
  ['Verifier','The part of the site that checks each sentence of an answer against the claims it cites, live, as the answer arrives.',['verifier']],
  ['300-question test','A fixed set of 300 test questions, answered by each model and marked, so choices rest on numbers, not impressions. Also called the evaluation battery.',['300-question test','evaluation','the test']],
- ['Grading model','A second AI model that marks answers against a marking guide. Your spot checks keep it honest.',['grading model','marks each answer']],
+ ['Grading model','A second AI model that marks answers against a marking guide. The owner’s spot checks keep it honest.',['grading model','marks each answer']],
  ['Main (default) model','The AI model used when nobody picks one. Chosen on quality for its price from the test scores.',['default','main model','main ai model']],
  ['Lens','A party\u2019s point of view that an answer is written from, such as a government or a community.',['lens']],
  ['Region cluster','A group of countries and issues held together, such as Bangladesh, Myanmar and the Bay of Bengal.',['region cluster']],
  ['OpenRouter','One service that sells access to many AI models under one account and one bill. Every model call in this plan goes through it.',['openrouter']],
  ['API key','A password-like code a program uses to call a paid service. Here there is one per budget line, each with its own spending limit.',['api key','key per','one api key']],
  ['Allow-list','The fixed list of models the site may use. Anything not on it is refused.',['allow-list']],
- ['serve.py','The small program on your Mac that serves the site and passes questions to the AI model.',['serve.py']],
+ ['serve.py','The small program on the owner’s Mac that serves the site and passes questions to the AI model.',['serve.py']],
  ['build.py','The program that turns the Markdown pages and CSV files into the single site file.',['build.py']],
  ['Ledger','The claims ledger: the spreadsheet file that holds every claim with its quote and source.',['ledger']],
  ['Database','Organised storage that a program can search quickly, unlike a folder of separate files.',['database']],
- ['SQLite','A database kept in one file on your Mac. Nothing extra to install or keep running.',['sqlite']],
+ ['SQLite','A database kept in one file on the owner’s Mac. Nothing extra to install or keep running.',['sqlite']],
  ['Vector search','Search by meaning rather than exact words, so a question about deaths also finds claims that say killed.',['vector search']],
  ['Embeddings','Numbers that capture what a piece of text means. They are what make vector search possible.',['embedding']],
  ['Keyword search','Search for the exact words of the question, which is how the site finds claims today.',['keyword search']],
  ['Locator','Where a quote sits in its source: a page, paragraph or line.',['locator']],
- ['Test server','A rented computer on the internet that runs the site for testers, separate from your Mac.',['test server','spare server','server']],
+ ['Test server','A rented computer on the internet that runs the site, separate from the owner’s Mac: for the owner from week 1, and for testers from week 40.',['test server','spare server','server']],
  ['Email-link sign-in','Testers sign in by clicking a link sent to their email. No passwords to manage.',['link sent to their email']],
  ['Markdown','Plain text with simple marks for headings and lists. Opens in any editor.',['markdown']],
  ['Notebook','A tester\u2019s saved collection of answers, claims and notes.',['notebook']],
  ['Backups and restore','An automatic copy of everything, made every night, and rebuilding the site from it. The rebuild is practised to prove the copies work.',['backup','restore','nightly copy','rebuild']],
  ['Cache','Keeping a recent result so the same work is not paid for twice.',['cache']],
- ['Error tracking','A service that records crashes and errors and sends you an alert.',['error tracking']],
+ ['Error tracking','A service that records crashes and errors and sends the owner an alert.',['error tracking']],
  ['Rate limits','A cap on how many requests anyone can send in a minute, to stop abuse.',['rate limit']],
  ['Licence','The terms that say how a data source may be used. Here they must allow use with AI.',['licence']],
  ['Method page','The page on the site that explains how the evidence rules work.',['method page']],
  ['00_meta','The folder in the base that holds budgets, registers and logs.',['00_meta']],
  ['Catch-up week','The last week of each quarter, kept free for Claude Pro\u2019s usage limits, review and the budget check.',[]],
- ['Reserve','$662 kept outside every line, only for overruns, never for new items. Its size comes from named risks, listed under Money.',[]],
+ ['Reserve','$617 kept outside every line, only for overruns, never for new items. Its size comes from named risks, listed under Money.',[]],
  ['Batch mode','Half-price processing that returns results within hours instead of seconds. Used for suggesting claims and marking test answers.',['batch']],
- ['Free models','Models OpenRouter offers at no charge: 1,000 requests a day once $10 of credit is bought. Used for building and debugging, never for testers.',['free models']],
- ['Read-only site','Plain web pages anyone can read, with no AI answers and no sign-in. They can be hosted free, as a static site, on services such as GitHub Pages or Cloudflare Pages.',['read-only','static site']],
- ['Open source','The code is published for anyone to read and reuse. Here: the code only, never third-party texts, keys or your chat log.',['open source']],
+ ['Cheap paid model','A low-priced model on OpenRouter (here DeepSeek V4.1 Flash 1017, about $0.0009 an answer). Used for building and debugging, never for testers. Unlike OpenRouter’s free models it has no request cap.',['cheap paid model']],
+ ['Read-only site','Plain web pages anyone can read, with no chat box and no sign-in; from sprint 7 they also show fixed answers to questions students asked, with their evidence. They can be hosted free, as a static site, on services such as GitHub Pages or Cloudflare Pages.',['read-only','static site']],
+ ['Open source','The code is published for anyone to read and reuse. Here: the code only, never third-party texts, keys or the owner’s chat log.',['open source']],
  ['NewsAPI.ai','A news search service: 150,000+ outlets, full article text and the archive, $90 a month for 5,000 searches.',['newsapi']],
- ['Invite code','A one-time code you give a tester so they can make an account. No email service is needed.',['invite code']],
+ ['Invite code','A one-time code the owner gives a tester so they can make an account. No email service is needed.',['invite code']],
  ['Explanation','Why an item is in the plan and what it means.',[]],
  ['Validation','The numbers behind a tick or cross: inputs, the calculation, the limit and the result.',[]]];
 function terms(text){const t=text.toLowerCase();const hit=GL.filter(g=>g[2].some(w=>t.includes(w)));return hit.length?`<p class="small" style="margin-top:10px"><b>Words in this sprint</b></p><dl class="terms">${hit.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:''}
 S.forEach((s,i)=>{s.id=i+1;s.q=Math.floor(i/6);s.wk=s.q*13+(i%6)*2+1});
+S.forEach(s=>{if(s.r>0){s.g.push('Add the region to the public read-only site as soon as it passes the checker, after checking that its short quotes are fine to show');s.k+=', and the region is on the public site'}});
+S.forEach(s=>{if(s.id>=6)s.s.B5=s.id===6?B5S[0]:B5S[s.q];if(s.id%6===0)s.s.G=FG});
 const st={cost:DEFC,docs:DEFD,sel:1};
 const open=new Set(),closed=new Set();let allEx=false,allVa=false;
 const $=id=>document.getElementById(id);
-const usd=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
-const usd2=n=>'$'+n.toFixed(2);
+const fb=v=>{const x=v*BDT,a=Math.abs(x);return a>=100?Math.round(x).toLocaleString('en-US'):(Math.round(x*100)/100).toFixed(2).replace(/\.00$/,'')};
+const usd=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US')+' (BDT '+fb(Math.abs(n))+')';
+const usd2=n=>'$'+n.toFixed(2)+' (BDT '+fb(n)+')';
 const num=n=>Math.round(n).toLocaleString('en-US');
 const bdt=n=>'BDT '+Math.round(n*BDT).toLocaleString('en-US');
 const ok=b=>b?'✓ pass':'✕ fail';
@@ -390,7 +540,7 @@ function op(k,kind){if(closed.has(k))return '';return open.has(k)||(kind==='ex'?
 function EX(k,title,html){return `<details class="ex" data-k="${k}-ex"${op(k+'-ex','ex')}><summary>Explanation${title?': '+title:''}</summary><div>${html}</div></details>`}
 function VA(k,pass,sum,html){return `<details class="va${pass?'':' no'}" data-k="${k}-va"${op(k+'-va','va')}><summary>Validation: ${pass?'passed':'failed'}${sum?' · '+sum:''}</summary><div>${html}</div></details>`}
 function VT(rows,head){return `<div class="scroll"><table class="vt">${head?`<tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>`:''}${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]??''}</td>${r[3]===undefined?'<td></td>':`<td class="r${r[3]?'':' no'}">${ok(r[3])}</td>`}</tr>`).join('')}</table></div>`}
-function factor(l){if(l==='B1')return st.docs/DEFD;if(l==='B3'||l==='B4'||l==='B6')return st.cost/DEFC;return 1}
+function factor(l){if(l==='B1')return st.docs/DEFD;if(l==='B3'||l==='B4'||l==='B5'||l==='B6')return st.cost/DEFC;return 1}
 function spend(s){const o={};let orr=0;for(const l of ALL){if(l==='F')continue;const v=(s.s[l]||0)*factor(l);o[l]=v;if(ORL.includes(l))orr+=v}o.OR=orr;o.F=orr*0.055;o.tot=ALL.reduce((a,l)=>a+o[l],0);return o}
 function model(){
   const sp=S.map(spend);
@@ -426,8 +576,8 @@ function checks(m){
   C.push({t:'Testers get a useful daily limit',r:`$${B6M} a month ÷ $${st.cost.toFixed(3)} = ${num(ans)} answers → ${m.lim} a day for each of ${TESTERS} testers.`,ok:m.lim>=MINLIM,
     v:VT([['Assumption: smallest useful daily limit (planning figure)',MINLIM],['Assumption: working days a month (planning figure)',WD],['Tester budget a month',`$${B6M}`],['÷ cost of one answer',`$${st.cost.toFixed(3)}`],['= answers a month',num(ans)],[`÷ (${TESTERS} testers × ${WD} working days)`,TESTERS*WD],['= daily limit each, rounded down',m.lim,`at least ${MINLIM}`,m.lim>=MINLIM]],['Step','Value','Limit','Result'])});
   const ar=S.filter(s=>s.s.B1).map(s=>{const d=m.docsS[s.id-1],h=m.hrs[s.id-1];return [`S${s.id}: ${usd(s.s.B1)} of ${usd(m.b1t)} extraction → ${num(d)} documents × ${CPD} = ${num(d*CPD)} claims × ${SEC} s ÷ 2 weeks`,h.toFixed(1)+' h/week','≤ '+MAXH,h<=MAXH]});
-  C.push({t:'You can keep up with approving claims',r:`${num(st.docs)} documents → ${num(st.docs*CPD)} claims → ${num(st.docs*CPD*SEC/3600)} hours in the year. Busiest: sprint ${m.peakS}, ${m.peak.toFixed(1)} h a week.`,ok:m.peak<=MAXH,
-    v:VT([['Assumption: claims per document (measured: 598 claims \u00f7 166 files)',CPD],['Assumption: seconds to approve one claim',SEC],['Assumption: hours a week you can spend approving',MAXH],['Documents in the year (slider)',num(st.docs)],['Claims to approve',num(st.docs*CPD)],['Hours in the year',num(st.docs*CPD*SEC/3600)]],['Input','Value'])+`<p class="small mut">Each extraction sprint gets documents in proportion to its part of the extraction budget:</p>`+VT(ar,['Sprint','Hours','Limit','Result'])});
+  C.push({t:'The owner can keep up with approving claims',r:`${num(st.docs)} documents → ${num(st.docs*CPD)} claims → ${num(st.docs*CPD*SEC/3600)} hours in the year. Busiest: sprint ${m.peakS}, ${m.peak.toFixed(1)} h a week.`,ok:m.peak<=MAXH,
+    v:VT([['Assumption: claims per document (measured: 598 claims \u00f7 166 files)',CPD],['Assumption: seconds to approve one claim',SEC],['Assumption: hours a week the owner can spend approving',MAXH],['Documents in the year (slider)',num(st.docs)],['Claims to approve',num(st.docs*CPD)],['Hours in the year',num(st.docs*CPD*SEC/3600)]],['Input','Value'])+`<p class="small mut">Each extraction sprint gets documents in proportion to its part of the extraction budget:</p>`+VT(ar,['Sprint','Hours','Limit','Result'])});
   const over=Math.max(0,m.tot-SUB);
   C.push({t:'The year stays inside the cap',r:over?(m.tot<=CAP?`${usd(over)} over the budget lines, covered by the reserve with ${usd(CAP-m.tot)} to spare.`:`${usd(m.tot-CAP)} more than the reserve can cover.`):`Planned ${usd(m.tot)} of ${usd(SUB)}; the ${usd(RES)} reserve is untouched.`,ok:m.tot<=CAP,
     v:VT([['Planned spending, all sprints',usd2(m.tot)],['Budget lines',usd(SUB)],['Over the budget lines',usd2(over),'≤ reserve '+usd(RES),over<=RES],['Planned ≤ cap',usd2(m.tot),'≤ '+usd(CAP),m.tot<=CAP]],['Item','Value','Limit','Result'])});
@@ -440,7 +590,7 @@ function sprintVal(s,m,C){
   const x=m.sp[s.id-1],rows=[];
   rows.push(['Needs only earlier sprints',s.d.length?'S'+s.d.join(', S'):'none',`before S${s.id}`,s.d.every(d=>d<s.id)]);
   ALL.filter(l=>s.s[l]||x[l]>0.005).forEach(l=>{if(l==='F'){rows.push([`OpenRouter fee: ${usd2(x.OR)} × 5.5%`,usd2(x.F)]);return}const f=factor(l),b=s.s[l];rows.push([`${LN[l]}: ${usd2(b)}`+(f!==1?` × ${f.toFixed(2)} (${l==='B1'?num(st.docs)+' ÷ '+num(DEFD)+' documents':'$'+st.cost.toFixed(3)+' ÷ $'+DEFC+' an answer'})`:''),usd2(x[l])])});
-  rows.push(['Sprint total',usd2(x.tot),bdt(x.tot)]);
+  rows.push(['Sprint total',usd2(x.tot)]);
   if(s.s.B1){const h=m.hrs[s.id-1];rows.push([`Approving: ${num(m.docsS[s.id-1])} documents → ${num(m.docsS[s.id-1]*CPD)} claims`,h.toFixed(1)+' h/week','≤ '+MAXH,h<=MAXH])}
   if(s.q<3)rows.push(['No testers before week 40: test-user spending',usd2(x.B6),'= $0',x.B6===0]);
   const qp=m.qs[s.q],qok=qp.tot<=qp.bud+0.5&&!m.lineOver.some(([i])=>i===s.q);
@@ -453,8 +603,9 @@ function outcome(o,m,C){
   if(o.id==='reg'){const rs=S.filter(s=>s.r!==undefined);rows.push(['Regions finished',rs.length,'= 6',rs.length===6]);rs.forEach(s=>rows.push([`Region ${s.r+1} finished`,`S${s.id}, week ${s.wk+1}`]));rows.push(['Approval workload (check 8)',m.peak.toFixed(1)+' h/week','≤ '+MAXH,C[7].ok])}
   if(o.id==='chk')rows.push(['Full check runs after the last region',`S${m.fullChk} after S${m.lastReg}`,'later',m.fullChk>m.lastReg],['Approval workload (check 8)',m.peak.toFixed(1)+' h/week','≤ '+MAXH,C[7].ok]);
   if(o.id==='eval')m.qs.forEach((p,i)=>rows.push([`${Q[i].n} evaluation spending`,usd2(p.B3),'> $0',p.B3>0]));
-  if(o.id==='pub'){const f=S.find(s=>s.o.includes('pub'));const r1=S.find(s=>s.r===0);const pre=S.filter(s=>s.id<=f.id).reduce((a,s)=>a+(s.s.C||0),0);rows.push(['Read-only release',`S${f.id}, week ${f.wk+1}`,'week 12 or earlier',f.wk+1<=12],['Region 1 finished by then',`S${r1.id}`,`S${f.id} or earlier`,r1.id<=f.id],['Hosting spent up to the release',usd(pre),'= $0 (free host)',pre===0],['AI answers for the public','none','none',true])}
+  if(o.id==='pub'){const f=S.find(s=>s.o.includes('pub'));const r1=S.find(s=>s.r===0);const sv=S.filter(s=>s.sv).reduce((a,s)=>a+(s.s.C||0),0);const pre=S.filter(s=>s.id<=f.id&&!s.sv).reduce((a,s)=>a+(s.s.C||0),0);rows.push(['Yearly server for the owner’s AI site (not the public site)',usd(sv),'paid in sprint 1, separate from the release',true],['Read-only release',`S${f.id}, week ${f.wk+1}`,'week 12 or earlier',f.wk+1<=12],['Region 1 finished by then',`S${r1.id}`,`S${f.id} or earlier`,r1.id<=f.id],['Hosting spent on the read-only site up to the release',usd(pre),'= $0 (free static host)',pre===0],['Chat box on the public site','none','none',true],...[0,1,2,3].map(i=>{const n=S.filter(s=>s.r!==undefined&&s.q<=i).length;return [`Regions on the public site at the end of ${Q[i].n}`,n,[1,3,5,6][i]+' planned',n===[1,3,5,6][i]]}),['New AI calls made by the public site','none (students’ answers are already paid for)','none',true])}
   if(o.id==='oss'){const f=S.find(s=>s.o.includes('oss'));rows.push(['First public release of the code',`S${f.id}, week ${f.wk+1}`,'before Q3 ends (week 39)',f.wk+1<=39],['Last check of the public code',`S${S.filter(s=>s.o.includes('oss')).pop().id}`,'in Q3 or earlier',S.filter(s=>s.o.includes('oss')).pop().q<=2])}
+  if(o.id==='users'){const sf=S.find(s=>s.s.B5),b5=m.qs.reduce((a,p)=>a+p.B5,0),b5b=Q.reduce((a,q)=>a+q.b.B5,0),most=(SQ.reduce((a,[n,w])=>a+n*STUW*w,0)+REV*REVW*39)*st.cost;rows.push(['Student pilot opens',`S${sf.id}, week ${sf.wk}`,'in Q1',sf.q===0],['Student answers planned',usd2(b5),'≤ '+usd2(b5b),b5<=b5b+0.5],['Most the weekly limits allow: 20 × 3 × 3 + 50 × 3 × 13 + 100 × 3 × 26 + 3 reviewers × 6 × 39 = 10,632 answers',usd2(most),'≤ '+usd2(b5b),most<=b5b+0.5])}
   if(o.id==='users')rows.push(['Testers only in Q4, after two regions (check 6)',C[5].ok?'yes':'no','',C[5].ok],['Daily limit each (check 7)',m.lim,'≥ '+MINLIM,C[6].ok]);
   if(o.id==='data'){const before=S.filter(s=>s.id<13).reduce((a,s)=>a+(s.s.D||0),0);rows.push(['Data spending before the licence check in S13',usd(before),'= $0',before===0])}
   if(o.id==='cap')rows.push(['Each quarter inside its budget (check 3)',C[2].ok?'yes':'no','',C[2].ok],['Planned ≤ cap (check 9)',usd(m.tot),'≤ '+usd(CAP),C[8].ok]);
@@ -465,11 +616,11 @@ function metrics(m,C){
   const cum=f=>{let a=0;return S.map((s,i)=>a+=f(s,i))};
   const M=[
    {k:'mreg',v:'6 regions',tg:'Target: 6 region clusters held',c:cum(s=>s.r!==undefined?1:0),T:6,x:'Each region is counted when its last sprint finishes and the checker passes on it.',rows:S.filter(s=>s.r!==undefined).map(s=>[`Region ${s.r+1}: ${RG[s.r]}`,`S${s.id}`])},
-   {k:'mdoc',v:num(st.docs)+' documents',tg:'Target: every planned document processed',c:cum((s,i)=>m.docsS[i]),T:st.docs,x:'Saved sources that claim extraction has read. Each is downloaded only after you approve it.',rows:S.filter(s=>s.s.B1&&!s.pl).map(s=>[`S${s.id}: ${usd2(s.s.B1)} of ${usd2(m.b1t)} (pilot excluded) × ${num(st.docs)}`,num(m.docsS[s.id-1])])},
-   {k:'mclm',v:num(st.docs*CPD)+' claims',tg:`Target: all approved, ${num(st.docs*CPD*SEC/3600)} hours of your time`,c:cum((s,i)=>m.docsS[i]*CPD),T:st.docs*CPD,x:'Claims you approve, each with its exact quote and locator. 3.6 a document is what the base averages now.',rows:[[`${num(st.docs)} documents × ${CPD}`,num(st.docs*CPD)],[`× ${SEC} seconds ÷ 3,600`,num(st.docs*CPD*SEC/3600)+' hours'],['Busiest sprint',`S${m.peakS}: ${m.peak.toFixed(1)} h/week`,'≤ '+MAXH,C[7].ok]],okv:C[7].ok},
+   {k:'mdoc',v:num(st.docs)+' documents',tg:'Target: every planned document processed',c:cum((s,i)=>m.docsS[i]),T:st.docs,x:'Saved sources that claim extraction has read. Each is downloaded only after the owner approves it.',rows:S.filter(s=>s.s.B1&&!s.pl).map(s=>[`S${s.id}: ${usd2(s.s.B1)} of ${usd2(m.b1t)} (pilot excluded) × ${num(st.docs)}`,num(m.docsS[s.id-1])])},
+   {k:'mclm',v:num(st.docs*CPD)+' claims',tg:`Target: all approved, ${num(st.docs*CPD*SEC/3600)} hours of the owner’s time`,c:cum((s,i)=>m.docsS[i]*CPD),T:st.docs*CPD,x:'Claims the owner approves, each with its exact quote and locator. 3.6 a document is what the base averages now.',rows:[[`${num(st.docs)} documents × ${CPD}`,num(st.docs*CPD)],[`× ${SEC} seconds ÷ 3,600`,num(st.docs*CPD*SEC/3600)+' hours'],['Busiest sprint',`S${m.peakS}: ${m.peak.toFixed(1)} h/week`,'≤ '+MAXH,C[7].ok]],okv:C[7].ok},
    {k:'meva',v:S.filter(s=>s.o.includes('eval')).length+' evaluation runs',tg:'Target: at least one every quarter',c:cum(s=>s.o.includes('eval')?1:0),T:S.filter(s=>s.o.includes('eval')).length,x:'Each run scores the models on the same questions, so changes show up as numbers.',rows:S.filter(s=>s.o.includes('eval')).map(s=>[`S${s.id}: ${s.t}`,Q[s.q].n])},
    {k:'mans',v:num(3*B6M/st.cost)+' tester answers',tg:`Target: ${TESTERS} testers, ${m.lim} answers a day each`,c:cum((s,i)=>m.sp[i].B6/st.cost),T:3*B6M/st.cost,x:'Answers the test-user budget pays for from week 40 to week 52.',rows:[[`3 months × $${B6M}`,'$'+3*B6M],[`÷ $${st.cost.toFixed(3)} an answer`,num(3*B6M/st.cost)],['Daily limit each',m.lim,'≥ '+MINLIM,C[6].ok]],okv:C[6].ok},
-   {k:'mspd',v:usd(m.tot)+' spent',tg:`Target: inside the ${usd(CAP)} cap`,c:cum((s,i)=>m.sp[i].tot),T:CAP,x:'All planned spending against the cap. The gap to the dashed line is what is left, reserve included.',rows:[['Planned',usd2(m.tot)],['Cap',usd(CAP),'',m.tot<=CAP]],okv:m.tot<=CAP}];
+   {k:'mspd',v:usdB(m.tot)+' spent',tg:`Target: inside the ${usd(CAP)} cap`,c:cum((s,i)=>m.sp[i].tot),T:CAP,x:'All planned spending against the cap. The gap to the dashed line is what is left, reserve included.',rows:[['Planned',usd2(m.tot)],['Cap',usd(CAP),'',m.tot<=CAP]],okv:m.tot<=CAP}];
   return M.map(t=>{const pass=t.okv!==false;const last=t.c[t.c.length-1];return `<div class="mt"><b class="v">${t.v}</b><span class="tg">${t.tg}</span><div class="prog${pass?'':' no'}" aria-hidden="true">${t.c.map((v,i)=>`<i style="height:${Math.min(100,Math.max(3,v/Math.max(t.T,last)*100))}%;--c:${Q[S[i].q].c}"></i>`).join('')}</div>${EX(t.k,'',t.x)}${VA(t.k,pass,'',VT(t.rows.map(r=>r.length===2?[r[0],r[1]]:r),['Item','Value','Limit','Result']))}</div>`}).join('');
 }
 function mockHTML(m,C,oc){
@@ -477,7 +628,7 @@ function mockHTML(m,C,oc){
   const call=(t,ids)=>`<span class="call">${ids.every(pass)?'\u2713':'\u2715'} ${t}</span>`;
   return `<div class="card"><h3 style="margin-bottom:10px">The finished tool, as a tester sees it</h3>
   <div class="mock" role="img" aria-label="Illustration of the finished research screen: a question across two regions and two lenses, an answer whose sentences carry claim citations, the site's own check line, and buttons to save and export">
-   <div class="mb"><i></i>Xyra \u00b7 Analyst <span class="pill" style="background:#1a1d1a;color:#ecede6">Signed in as a tester</span>${call('Accounts and limits',['users'])}</div>
+   <div class="mb"><i></i>Geopolitical Knowledgebase \u00b7 Analyst <span class="pill" style="background:#1a1d1a;color:#ecede6">Signed in as a tester</span>${call('Accounts and limits',['users'])}</div>
    <div class="bd">
     <div class="qb">How do Bangladesh\u2019s and India\u2019s positions on refugee returns differ?</div>
     <div class="row"><span class="pill">Region 1</span><span class="pill">Region 2</span><span class="pill">Lens: Bangladesh</span><span class="pill">Lens: India</span>${call('Several regions in one question',['eng','reg'])}</div>
@@ -491,8 +642,194 @@ function mockHTML(m,C,oc){
    </div>
   </div>
   <p class="small mut" style="margin-top:8px">Illustration: answer text is drawn as grey bars, so no real answer is implied. Each lime label is live: it shows a cross if the outcome behind it fails at the current settings.</p>
-  ${EX('mock','',`<p>This is the screen you are building towards. A tester signs in, asks one question across two regions and two lenses, and gets an answer where every sentence carries the claims it rests on. The site checks its own answer before showing it, the model was chosen by scores, and the work can be saved and exported without losing a citation.</p><p class="small mut">Each label maps to outcomes below: accounts (6), several regions (2 and 3), cited approved claims (3 and 4), self-check (4), the main model (5), OpenRouter and the cap (1 and 10), notebooks (7). The paid data source (8) and the backed-up server (9) sit behind the screen.</p>`)}</div>`;
+  ${EX('mock','',`<p>This is the screen being built towards. A tester signs in, asks one question across two regions and two lenses, and gets an answer where every sentence carries the claims it rests on. The site checks its own answer before showing it, the model was chosen by scores, and the work can be saved and exported without losing a citation.</p><p class="small mut">Each label maps to outcomes below: accounts (6), several regions (2 and 3), cited approved claims (3 and 4), self-check (4), the main model (5), OpenRouter and the cap (1 and 10), notebooks (7). The paid data source (8) and the backed-up server (9) sit behind the screen.</p>`)}</div>`;
 }
+/* ---------- sponsor additions: money pairing, new sections, navigation ---------- */
+const usdC=n=>`<span class="bd0">$${Math.round(n).toLocaleString('en-US')}</span><span class="bdl">BDT ${fb(n)}</span>`;
+const usdB=n=>`<span class="bd0">$${Math.round(n).toLocaleString('en-US')}</span><small>BDT ${fb(n)}</small>`;
+function annotate(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||p.closest('script,style,svg,input,textarea,.bd0,.bdl'))return NodeFilter.FILTER_REJECT;return /\$\d/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const L=[];while(w.nextNode())L.push(w.currentNode);
+  L.forEach(n=>{n.nodeValue=n.nodeValue.replace(/\$(\d(?:[\d,]*\d)?(?:\.\d+)?)(\/M)?(?!,?\d)(?!\.\d)(?!\s*\(BDT)/g,(a,v,pm)=>a+' (BDT '+fb(parseFloat(v.replace(/,/g,'')))+(pm?'/M':'')+')')});
+}
+const RISKX=[
+ ['+50% on the answer part of the 300-question test (about $200), the owner’s own use and test users','Sprint 17 measures the real cost of an answer against the $0.036 assumed, before testers arrive. Each tester has a daily limit, and each budget line has its own key and spending limit.'],
+ ['One month of Claude Max','Each quarter ends with a catch-up week that absorbs waiting for usage limits. One month of Claude Max is held here.'],
+ ['+$60 a month for 3 months','The data source is paid only after its terms are confirmed in writing. If they are not, the plan uses free sources (UCDP, GDELT, ReliefWeb, UN documents) at $0.'],
+ ['More claim extraction and embeddings (lines B1 and B2)','The slider shows the effect. The approval check stops the plan if it needs more than 10 hours a week.'],
+ ['1,250 more re-runs × $0.012','The checker rejects any quote not found word for word, so errors are caught. The pilot in sprint 3 measures how often a re-run is needed.'],
+ ['Small extras','Credits are bought one quarter at a time, so the $0.80 minimum fee never applies. The planning rate is fixed at BDT 125 to the dollar.']];
+const RULES=[
+ {t:'Prepay each quarter',x:'Load OpenRouter credits for one quarter at a time (four purchases). Money a quarter does not spend rolls forward. Nothing is borrowed from a later quarter except through the reserve.',w:'Four purchases keep every purchase above the point where the $0.80 minimum fee applies, and a quarter that overspends has to draw on the reserve (check 3).',va:m=>VT(m.qs.map((p,i)=>[`${Q[i].n} OpenRouter use ${usd2(p.OR)} × 5.5%`,usd2(p.OR*0.055),'> $0.80 minimum',p.OR*0.055>0.8]),['Quarter','Fee','Limit','Result']),ok:m=>m.qs.every(p=>p.OR*0.055>0.8)},
+ {t:'One OpenRouter key per line',x:'Extraction, evaluation, the owner’s own use and test users each get their own key with its own spending limit (OpenRouter Standard plan: budgets and spend controls).',w:'A line that reaches its limit stops working instead of silently overspending, which is what makes the cap hold.',va:m=>VT(ORL.map(l=>[`${LN[l]}: year budget`,usd(Q.reduce((a,q)=>a+q.b[l],0)),'its own key',true]),['Line','Budget','Control','Result']),ok:()=>true},
+ {t:'A daily limit for each tester',x:'Each tester can ask about 11 answers a day at $0.036. Opening to more than 10 people, or to the public, needs a new plan inside this cap.',w:'Ten testers share $90 a month, so the limit is what keeps their spending predictable.',va:m=>VT([['$90 a month ÷ $0.036 ÷ (10 testers × 22 days)',m.lim+' a day','≥ '+MINLIM,m.lim>=MINLIM]],['Step','Value','Limit','Result']),ok:m=>m.lim>=MINLIM},
+ {t:'Batch mode for anything that can wait',x:'Claim extraction and grading run in batch mode: half the price, with results within hours.',w:'Neither task needs an instant reply, so the plan pays half price for them.',va:()=>VT([['Claude Haiku 5.5, per million tokens, normal','$0.10 / $0.50'],['Claude Haiku 5.5, batch','$0.05 / $0.25','half',true],['Claude Sonnet 5.5, normal','$2 / $10'],['Claude Sonnet 5.5, batch','$1 / $5','half',true]],['Item','Price','Limit','Result']),ok:()=>true},
+ {t:'Privacy settings, and no free models',x:'OpenRouter is set to allow only providers that do not train on prompts, for every call including building and debugging. No free models are used.',w:'Free models are capped: 20 requests a minute, and 50 a day until $10 of credit has been bought, then 1,000 a day (OpenRouter limits page, read 2026-12-12). Paid models have no platform-level request cap.',va:()=>VT([['Free-model requests a minute','20','not affordable',true],['Free-model requests a day, under $10 bought','50','not affordable',true],['Paid-model platform request cap','none','required',true]],['Item','Value','Limit','Result']),ok:()=>true},
+ {t:'A monthly check, and a freeze at 80%',x:'Every month the owner compares spending with the quarter table. Any line past 80% of its quarter is frozen until the owner moves reserve to it.',w:'It turns the cap into a habit that is checked monthly, not a figure that is only read at year end.',va:m=>VT(ALL.filter(l=>Q[0].b[l]>0).map(l=>[`${LN[l]}, Q1: 80% of ${usd(Q[0].b[l])}`,usd2(Q[0].b[l]*0.8),'freeze above this']),['Line','Freeze point','Rule']),ok:()=>true}];
+const ALTS=[
+ {t:'OpenRouter fee against bringing separate provider keys',x:m=>`Bringing separate provider keys has no fee up to $25,000 of use a month, but needs a separate paid account with each provider. At about ${usd(m.qs.reduce((a,p)=>a+p.OR,0))} of use a year the fee is ${usd(m.qs.reduce((a,p)=>a+p.F,0))}, so the plan keeps one OpenRouter account. Paying by crypto (5%) would save about ${usd(m.qs.reduce((a,p)=>a+p.OR,0)*0.005)}.`,w:'One account is simpler to run and to check than one account for each provider, and the fee is small.',va:m=>{const o=m.qs.reduce((a,p)=>a+p.OR,0);return VT([['OpenRouter use in the year',usd2(o)],['× 5.5% fee',usd2(o*0.055)],['Fee line in the budget',usd2(Q.reduce((a,q)=>a+q.b.F,0)),'≥ fee',Q.reduce((a,q)=>a+q.b.F,0)>=o*0.055],['Saving if paid by crypto (5%)',usd2(o*0.005),'small',o*0.005<10]],['Item','Value','Limit','Result'])}},
+ {t:'Data: ACLED is excluded',x:()=>'ACLED’s content terms bar using its content to build AI tools, and commercial use needs a licence priced only by private quote.',w:'A source the plan could not legally use would put the whole evidence base at risk.',va:()=>VT([['Spend on ACLED in the plan',usd2(0),'= $0',true],['Terms checked','acleddata.com/eula and /contentusage, read 2026-12-11']],['Item','Value','Limit','Result'])},
+ {t:'Hosting: Hostinger KVM 1 for the whole year',x:()=>'The owner chose Hostinger’s smallest virtual server, KVM 1, on a 12-month plan from week 1, budgeted at the plan’s renewal price ($12.99 a month), not the sale price. The site leaves the owner’s Mac from the start, and the restore can be practised long before testers arrive. Rejected: the monthly plan from week 37 only ($19.49 a month, $93 with the domain); the crossed-out price ($19.49 × 12), which would leave the named risks $67 short under the cap; and the sale price ($83.88 for the year), which ends within days and would start the year before the project does. If it is bought on sale, the saving goes to the reserve. Hostinger’s shared “Unlimited” web hosting was rejected: it runs websites and Node.js apps, not a Python server that stays running and streams answers. DigitalOcean (2 GB with daily backups, $23.40 a month) has half the memory for more money.',w:'The site needs a real server that keeps running; a year paid up front costs less a month than paying monthly, and the budgeted price does not depend on a sale.',va:()=>VT([['Hostinger KVM 1, 12-month plan, renewal price','$12.99 a month'],['× 12, paid up front in Q1',usd2(12.99*12)],['+ domain about $15 (estimate)',usd2(12.99*12+15)],['Monthly plan, weeks 37 to 52 only (rejected)',usd2(19.49*4+15)],['Crossed-out price × 12 + domain (rejected)',usd2(19.49*12+15)],['Sale price for 12 months, ends about 2026-12-14 (not counted)','$83.88']],['Item','Value'])},
+
+ {t:'No separate coding agent',x:()=>'The owner judges Claude Pro enough. One month of Claude Max is held in the reserve if it is not.',w:'It removes a recurring cost and keeps the builder’s tools to one subscription.',va:()=>VT([['Claude Pro, billed up front for the year','$200'],['Reserve held for one month of Claude Max','$100'],['A coding agent line in the budget',usd2(0),'= $0',true]],['Item','Value','Limit','Result'])}];
+const NOTIN=[ 'A lawyer’s review of terms and privacy','Regional experts grading answers','A security review','Outreach to researchers','Hired developers','A company or trade licence, and tax advice','Paid journal or news archives beyond the one data line','Mobile apps','Payment processing','A public launch'];
+const BASIS=[
+ ['Cost of one answer','$0.036','pm','Partly measured. The owner’s chat log (16 answers, 11 December 2026) shows answers of about 1,100 tokens (median, characters ÷ 4), under the 2,000 assumed; it records no input tokens, so the 8,000 tokens in is an estimate. Priced at Claude Sonnet 5.5 ($2 in / $10 out per million tokens, OpenRouter, 2026-12-11).','Sprints 1 and 2: sprint 1 writes the real cost of every answer into the log.','Up to 50% dearer: the reserve’s first risk ($285) covers the test, the owner’s use and the testers. The student line has a hard limit, so students get fewer answers. More than 50%: a cheaper default model is chosen in sprint 6.'],
+ ['Tokens in a saved source','about 4,900','me','149 text sources held in the base now (characters ÷ 4).','',''],
+ ['Claims per document','3.6','me','598 claims from 166 source files held in the base now.','',''],
+ ['Tokens in a claim','about 75','me','Claim, quote and locator, measured on the 598 claims.','',''],
+ ['Documents in the year','5,000','de','The owner’s decision. The slider shows what other numbers would do.','',''],
+ ['Seconds to approve one claim','30','as','Planning figure. The owner reads each suggested claim and its quote and approves or rejects it. The plan holds up to 32 seconds; at 33 the busiest sprints pass 10 hours a week.','Sprint 3: the pilot times the owner approving claims from 40 sources (owner’s choice, 12 December 2026).','Slower than 32 seconds: fewer documents, 5,000 × 32 ÷ the measured seconds (at 45 seconds, about 3,550), so no sprint passes 10 hours. Fewer documents also cost less to extract.'],
+ ['Most hours a week spent approving','10','as','Planning figure: a quarter of a 40-hour week.','',''],
+ ['Working days a month','22','as','Planning figure.','',''],
+ ['Share of documents re-run on the dearer model','a quarter','as','Planning figure.','Sprint 3 pilot.','Up to half is held in the reserve ($15).'],
+ ['Cost of marking one test answer','$0.013','as','A planning figure, not measured.','Sprint 4: the first test run logs the real cost.','Dearer: the smaller runs in sprints 10, 17 and 22 ($55) are cut first, so the test line stays inside $502; beyond that, the reserve’s first risk.'],
+ ['Cheap model for building and debugging','$0.0009 an answer','me','DeepSeek V4.1 Flash 1017 at $0.045 in / $0.27 out per million tokens, read on OpenRouter 2026-12-12, for 8,000 in and 2,000 out.','',''],
+ ['Building and debugging answers a day','about 21','as','Estimate: what the $5 left in the owner’s line buys. One session on 11 December 2026 used 16 answers in two hours.','Sprints 1 and 2, from the cost log.','More than 21 a working day: the owner approves a draw on the reserve.'],
+ ['Sonnet quality checks a day','10','as','Planning figure: $95 of the owner’s $100 line. The owner kept the line at $100 (12 December 2026).','Weekly, from the cost log.','Fewer checks leave money in the line; more need the owner’s approval to draw on the reserve.'],
+ ['Student answers a week','3 each','as','Planning figure: 60 a week in Q1, 150 in Q2, 300 in Q3 and Q4.','From week 11, from the log.','The weekly limit stops overuse; the line’s key has a hard spending limit.'],
+ ['Domain name','about $15 a year','as','An estimate. The project buys its own name in sprint 1 (xyra.systems belongs to the sponsor).','Sprint 1, when bought.','Dearer: the reserve’s rounding risk ($12).'],
+ ['Model and server prices','as read','me','Read from the vendors’ own pages on 2026-12-11 and 2026-12-12 (see Sources). Prices can change.','',''],
+ ['Exchange rate','BDT 125 to the dollar','de','The budget’s planning rate. The reserve names the taka moving against the dollar as a risk.','','']];
+const SRC=[
+ ['Claude Pro price','https://claude.com/pricing','2026-12-12'],
+ ['OpenRouter model prices','https://openrouter.ai/api/v1/models','2026-12-11 and 2026-12-12'],
+ ['OpenRouter embedding prices','https://openrouter.ai/api/v1/embeddings/models','2026-12-11'],
+ ['OpenRouter fee, bring-your-own-key and free-model limits','https://openrouter.ai/pricing','2026-12-11 and 2026-12-12'],
+ ['OpenRouter limits (credit, in-flight budget, rate limits)','https://openrouter.ai/docs/api_reference/limits','2026-12-12'],
+ ['OpenRouter FAQ','https://openrouter.ai/docs/faq','2026-12-11'],
+ ['Hostinger VPS prices (12-month and 1-month terms)','https://www.hostinger.com/pricing/vps-hosting','2026-12-12'],
+ ['Hostinger web hosting (rejected)','https://www.hostinger.com/web-hosting','2026-12-12'],
+ ['DigitalOcean server prices and backups (compared)','https://www.digitalocean.com/pricing/droplets','2026-12-11'],
+ ['NewsAPI.ai plans','https://newsapi.ai/plans','2026-12-11'],
+ ['ACLED terms of use','https://acleddata.com/eula','2026-12-11'],
+ ['ACLED content usage','https://acleddata.com/contentusage','2026-12-11'],
+ ['Hetzner cloud availability','https://www.hetzner.com/cloud/regular-performance','2026-12-11']];
+const LPURP={E:'The builder’s pay: BDT 15,000 a month.',D:'A paid news search service, bought only after its terms are confirmed in writing.',B3:'The 300-question test, plus 200 questions in Bangla, Burmese, Hindi and Chinese: five models answer, two others mark.',B5:'AI answers for students: 20 at BUP from week 11, 50 in Q2, 100 across campuses in Q3 and Q4, 3 a week each.',G:'Four student-led focus groups, BDT 2,000 each.',B6:'AI answers for up to 10 testers, in the final quarter only.',A:'Claude Pro, the coding assistant used to build the site.',C:'A server for the site all year from week 1, plus a domain.',B4:'The owner’s own questions: a cheap model for debugging, Sonnet for quality checks.',F:'OpenRouter’s 5.5% fee on credit purchases.',B1:'Claim extraction: AI suggests claims from saved sources.',B2:'Embeddings: numbers that let search find claims by meaning.'};
+const GROUPS=[['People',['E','A','G'],'var(--q1)'],['AI model use',['B1','B2','B3','B4','B5','B6','F'],'var(--q2)'],['Paid data',['D'],'var(--q3)'],['Hosting',['C'],'var(--q4)']];
+const risksOn=new Set();
+const fq={q:'',t:'All'};
+let faqCache=[];
+function wkQ(w){return Math.min(3,Math.floor((w-1)/13))}
+function glance(m,C,oc,sv){
+  const pubS=S.find(s=>s.o.includes('pub')),ossS=S.find(s=>s.o.includes('oss')),regs=S.filter(s=>s.r!==undefined),first=S.find(s=>s.s.B6);
+  const qb=Q.reduce((a,q)=>a+ALL.reduce((b,l)=>b+q.b[l],0),0),rs=RISKS.reduce((a,r)=>a+r[1],0);
+  const pc=C.filter(c=>c.ok).length,po=oc.filter(c=>c.pass).length,ps=sv.filter(v=>v.pass).length,ev=S.filter(s=>s.o.includes('eval')).length;
+  const cards=[
+   {k:'g1',eb:'What it is',h:'A research AI that shows its evidence',big:'',p:'Ask about a region and get an answer in which every sentence carries the claims it rests on. Each claim has its exact quote and where it was found, and a person approves it before it can be cited.',
+    x:'A program (the checker) confirms every quote appears word for word in the saved source. The site also checks each sentence of an answer against the claims it cites while the answer arrives.',
+    v:VT([['Claims in the base today (measured)','598'],['Source files they come from (measured)','166'],['Claims per document',(598/166).toFixed(2),'about '+CPD,Math.abs(598/166-CPD)<0.05]],['Item','Value','Limit','Result']),ok:true},
+   {k:'g2',eb:'The ask',h:'For twelve months',big:usdB(CAP),p:`Budget lines ${usd(SUB)} plus a reserve of ${usd(RES)}. The owner raised it twice on 12 December 2026, from $3,740: for the student pilot and four more languages, then for students at BUP from week 11, 100 students across campuses and focus groups.`,
+    x:'The reserve is the sum of seven named risks, not a flat percentage, and it pays only for overruns on existing lines. Every line is priced from the vendor’s own page, with the date it was read.',
+    v:VT([['Quarter budgets added up',usd(qb),'= '+usd(SUB),Math.abs(qb-SUB)<0.5],['Seven named risks added up',usd(rs),'= '+usd(RES),Math.abs(rs-RES)<0.5],['Lines + reserve',usd(qb+rs),'= '+usd(CAP),Math.abs(qb+rs-CAP)<0.5],['Planned spending today',usd(m.tot),'≤ '+usd(CAP),m.tot<=CAP]],['Item','Value','Limit','Result']),ok:m.tot<=CAP&&Math.abs(qb+rs-CAP)<0.5},
+   {k:'g3',eb:'What the sponsor receives',h:'Reports, a public site, a paper',big:'',p:'',ul:[`Quarterly reports in weeks ${Q.map((q,i)=>i*13+13).join(', ')}`,`A read-only public site of region 1 by week ${pubS.wk+1}`,'A public article on the first test results in week 13, sponsor acknowledged','Students from week 11: 20 at BUP, 50 in Q2, 100 across campuses in Q3 and Q4, with answers in five languages','A student community, and a student-led focus group each quarter, summarised in the report','A complete research paper after the twelve months, sponsor acknowledged','The sponsor decides what happens to any unspent reserve','Acknowledgement, with no say over content'],
+    x:'The sponsor’s name appears on the Geopolitical Knowledgebase. The sponsor’s views do not. The week-12 site gives something real to see in the first quarter, at no model cost.',
+    v:VT([['Read-only site of region 1',`week ${pubS.wk+1}`,'week 12 or earlier',pubS.wk+1<=12],['Quarter-end report weeks',Q.map((q,i)=>i*13+13).join(', '),'one a quarter',true],['Six regions held',`week ${Math.max(...regs.map(s=>s.wk+1))}`,'by week 52',Math.max(...regs.map(s=>s.wk+1))<=52]],['Item','Value','Limit','Result']),ok:pubS.wk+1<=12},
+   {k:'g4',eb:'How it stays honest',h:`${pc} of ${C.length} checks pass`,big:'',p:`${C.length} live checks, a 300-question test every quarter, an evidence checker at zero errors, and a dated, sourced price for every line.`,
+    x:'The checks re-run whenever an assumption changes. The page shows a cross, in red, the moment a plan stops fitting its own limits.',
+    v:VT([['Checks passing',`${pc} of ${C.length}`,'all',pc===C.length],['Outcomes reached',`${po} of ${OUT.length}`,'all',po===OUT.length],['Sprints passing',`${ps} of ${S.length}`,'all',ps===S.length],['300-question test runs in the plan',ev,'at least one a quarter',ev>=4]],['Item','Value','Limit','Result']),ok:pc===C.length}];
+  $('gcards').innerHTML=cards.map(c=>`<div class="gc"><p class="eyebrow" style="margin:0">${c.eb}</p><h3>${c.h}</h3>${c.big?`<div class="big">${c.big}</div>`:''}${c.p?`<p>${c.p}</p>`:''}${c.ul?`<ul>${c.ul.map(u=>`<li>${u}</li>`).join('')}</ul>`:''}${EX(c.k,'',c.x)}${VA(c.k,c.ok,'',c.v)}</div>`).join('');
+}
+function receive(m){
+  const pubS=S.find(s=>s.o.includes('pub')),ossS=S.find(s=>s.o.includes('oss')),regs=S.filter(s=>s.r!==undefined),first=S.find(s=>s.s.B6),dec=S.find(s=>s.t.startsWith('End-of-quarter release; get the server'));
+  const MS=[
+   {w:ossS.wk+1,t:'First public release of the code',x:'Open source, code only. Third-party texts, keys and the owner’s chat log are never published.',lim:'before the end of Q3 (week 39)',ok:ossS.wk+1<=39},
+   {w:pubS.wk+1,t:'Region 1 public as a read-only site',x:'Perspectives, places and evidence with short quotes and where each was found. No AI answers, so no model cost, and plain web pages host free.',lim:'week 12 or earlier',ok:pubS.wk+1<=12},
+   ...Q.map((q,i)=>({w:i*13+13,t:`Quarter ${i+1} report`,x:'The catch-up week: review, and the check of spending against the quarter table.',lim:'one a quarter',ok:true})),
+   {w:13,t:'A public article on the first test results',x:'Owner’s article, sponsor acknowledged, no sponsor review: how often five leading AI models get the Rohingya crisis right, from the test runs in sprints 4 and 6, with real wrong answers set against checked evidence. Short quotes only. It must not claim that the Geopolitical Knowledgebase is accurate or better. No cost; written in the week-13 catch-up week. Venue not yet chosen.',lim:'week 13, after the S4 and S6 runs',ok:S[3].wk+1<13&&S[5].wk+1<13},
+   {w:S.find(s=>s.s.B5).wk,t:'20 BUP students start',x:'International relations students at BUP test region 1 in Bangla and English, 3 answers a week each, by invite code, with BUP’s written permission.',lim:'week 11, in Q1',ok:S.find(s=>s.s.B5).wk===11},
+   {w:14,t:'50 BUP students',x:'Students from several relevant BUP departments.',lim:'in Q2',ok:true},
+   {w:27,t:'100 students across campuses',x:'BUP, DU, JU, CU, RU, JnU and others, by university email.',lim:'in Q3',ok:S.find(s=>s.t.startsWith('Choose and connect the paid data source; open to 100')).wk===27},
+   ...[13,26,39,52].map((w,i)=>({w,t:`Focus group ${i+1}`,x:'Student-led, without the lead researcher in the room; summary in the quarter report.',lim:'one a quarter',ok:S.filter(s=>s.s.G&&s.q===i).length===1})),
+   {w:regs[1].wk+1,t:'Two regions held',x:'The condition the owner set before any tester is invited.',lim:'before week 40',ok:regs[1].wk+1<40},
+   {w:dec.wk+1,t:'Decision on the open-source code after Q3',x:'Sprint 18 decides what stays open after the end of Q3, and the decision is reported to the sponsor.',lim:'in Q3',ok:dec.q===2},
+   {w:first.wk,t:'Up to 10 testers invited',x:'Invitation only, with a daily answer limit each, after two or more regions are held.',lim:'week 40 or later',ok:first.wk>=40},
+   {w:Math.max(...regs.map(s=>s.wk+1)),t:'All six regions held',x:'Each region finished and passing the evidence checker.',lim:'by week 52',ok:Math.max(...regs.map(s=>s.wk+1))<=52},
+   {w:52,t:'Year-end review and reserve decision',x:'The review turns the year’s logs into a plan for year 2. The sponsor decides what happens to any unspent reserve.',lim:'week 52',ok:true}].sort((a,b)=>a.w-b.w);
+  $('ms').innerHTML=MS.map(r=>`<div class="msr"><div class="wk"><small>Week</small>${r.w}</div><div><b>${r.t}</b><span class="mut small">${r.x}</span></div><div class="tr" aria-hidden="true" style="--c:${Q[wkQ(r.w)].c}"><i style="width:${r.w/52*100}%"></i></div></div>`).join('')+`<div class="msr f"><div class="wk"><small>After</small>12</div><div><b>Complete research paper on the Geopolitical Knowledgebase</b><span class="mut small">Sponsor acknowledged. Timing and venue are not yet set.</span></div><div class="tr" aria-hidden="true"><i style="width:100%"></i></div></div>`;
+  $('msx').innerHTML=`<div class="note"><b>What year one is for.</b> Year one proves the method with one audience first: six regions held to one evidence standard, a measured accuracy figure in five languages, and a student pilot (20 BUP students in Q1, growing to 100 across campuses) whose use and focus groups are reported. It does not make the Geopolitical Knowledgebase a top pick for geopolitics. Reaching students, researchers and journalists widely is a question for year two, with its own plan and budget, decided on year one’s results.</div><div class="note"><b>Independence.</b> The sponsor’s name appears on the Geopolitical Knowledgebase. The sponsor’s views do not. Evidence decides what is said, every party’s own account is shown side by side, and the code is open until the end of Q3.</div>`+EX('ms','why these milestones','Each milestone is something the sponsor can see or decide. The weeks come from the sprint plan below, so if a sprint moves, this list moves with it.')+VA('ms',MS.every(r=>r.ok),'',VT(MS.map(r=>[r.t,`week ${r.w}`,r.lim,r.ok]),['Milestone','When','Rule','Result']));
+}
+function share(m){
+  const yr=l=>m.qs.reduce((a,p)=>a+p[l],0);
+  const grp=GROUPS.map(g=>({n:g[0],c:g[2],v:g[1].reduce((a,l)=>a+yr(l),0)}));
+  const tot=grp.reduce((a,g)=>a+g.v,0)+RES,den=Math.max(CAP,tot);
+  const segs=[...grp,{n:'Reserve',c:'var(--rust)',v:RES}];
+  const lines=ALL.map(l=>({l,v:yr(l)})).sort((a,b)=>b.v-a.v),mx=lines[0].v;
+  const gOf=l=>GROUPS.find(g=>g[1].includes(l))[2];
+  $('shr').innerHTML=`<div class="stack" role="img" aria-label="${segs.map(s=>s.n+' '+usd(s.v)).join(', ')}">${segs.map(s=>`<i style="width:${s.v/den*100}%;background:${s.c}"></i>`).join('')}</div><div class="legend">${segs.map(s=>`<span style="--c:${s.c}">${s.n} ${usd(s.v)} · ${(s.v/CAP*100).toFixed(1)}%</span>`).join('')}</div><div class="shr" style="margin-top:12px">${lines.map(o=>`<div class="row"><div><b>${LN[o.l]}</b><span class="mut small">${LPURP[o.l]}</span></div><div class="bar"><i style="width:${o.v/mx*100}%;background:${gOf(o.l)}"></i></div><div class="amt">${usdC(o.v)}<span>${(o.v/CAP*100).toFixed(1)}% of the cap</span></div></div>`).join('')}<div class="row res"><div><b>Reserve</b><span class="mut small">Held apart for the seven named risks. The sponsor decides what happens to any unspent amount.</span></div><div class="bar"><i style="width:${RES/mx*100}%"></i></div><div class="amt">${usdC(RES)}<span>${(RES/CAP*100).toFixed(1)}% of the cap</span></div></div></div>`;
+  $('shx').innerHTML=EX('sh','how the groups are made','People is the builder’s pay and Claude Pro. AI model use is every call to an AI model, plus OpenRouter’s fee. Paid data is the news source. Hosting is the testers’ server and the domain. The reserve is held outside every line.')+VA('sh',tot<=CAP+0.5,'',VT([...grp.map(g=>[g.n,usd(g.v),(g.v/CAP*100).toFixed(1)+'% of the cap']),['Reserve',usd(RES),(RES/CAP*100).toFixed(1)+'% of the cap'],['All groups added up (planned + reserve)',usd(tot),'≤ cap '+usd(CAP),tot<=CAP+0.5],['Cap in taka',usd(CAP),`= $${CAP.toLocaleString('en-US')} × ${BDT}`,true]],['Group','Amount','Share / limit','Result']));
+}
+function risks(m){
+  const used=[...risksOn].reduce((a,i)=>a+RISKS[i][1],0);
+  $('rkm').innerHTML=`<div class="ex-sum"><b>Reserve drawn: ${usd(used)} of ${usd(RES)}</b> <span class="mut">· ${usd(RES-used)} left</span></div><div class="res-meter" role="img" aria-label="Reserve drawn ${usd(used)} of ${usd(RES)}"><i style="width:${used/RES*100}%"></i></div>`;
+  $('rk').innerHTML=RISKS.map((r,i)=>`<div class="rkr"><button data-risk="${i}" aria-pressed="${risksOn.has(i)}">${risksOn.has(i)?'Drawn':'Draw'}</button><div><b>${r[0]}</b><div class="if"><b style="display:inline">If it happens:</b> ${RISKX[i][0]}</div><div class="if"><b style="display:inline">The plan’s defence:</b> ${RISKX[i][1]}</div></div><div class="amt">${usdC(r[1])}</div></div>`).join('');
+  $('rkx').innerHTML=EX('rk','why a named list instead of a percentage','A flat percentage hides what could go wrong. Each risk here has its own amount and its own defence, so every dollar of the reserve answers a specific question. The reserve pays only for overruns on existing lines, never for new items.')+VA('rk',Math.abs(RISKS.reduce((a,r)=>a+r[1],0)-RES)<0.5,'',VT([...RISKS.map(r=>[r[0],usd(r[1])]),['All seven added up',usd(RISKS.reduce((a,r)=>a+r[1],0)),'= '+usd(RES),Math.abs(RISKS.reduce((a,r)=>a+r[1],0)-RES)<0.5],['Drawn now (the selection above)',usd(used),'≤ '+usd(RES),used<=RES]],['Item','Amount','Limit','Result']));
+  $('rules').innerHTML=RULES.map((r,i)=>`<div class="card"><b>${r.t}</b><span class="mut small">${r.x}</span>${EX('ru'+i,'',r.w)}${VA('ru'+i,r.ok(m),'',r.va(m))}</div>`).join('');
+  $('alts').innerHTML=ALTS.map((a,i)=>`<div class="card"><b>${a.t}</b><span class="mut small">${a.x(m)}</span>${EX('al'+i,'',a.w)}${VA('al'+i,true,'',a.va(m))}</div>`).join('');
+  $('notin').innerHTML=`<div class="card"><p style="margin:0 0 6px">Removed by the owner on 2026-12-11 as not needed for now: the first four items. The rest were never in scope. Any of them would need a new plan inside this cap, by cutting another line.</p><ul style="margin:6px 0;columns:2 260px">${NOTIN.map(n=>`<li>${n}</li>`).join('')}</ul>${EX('ni','why list what is left out','A sponsor should know what the money does not buy. These are real gaps. A lawyer’s review and a security review are the ones a sponsor is most likely to ask about, and both are left out on purpose.')}${VA('ni',true,'',VT([['Reserve spent on new items',usd2(0),'= $0',true],['Items in the plan that are on this list',0,'= 0',true]],['Item','Value','Limit','Result']))}</div>`;
+}
+function basis(m){
+  $('basisT').innerHTML=`<tr><th>Figure</th><th>Value</th><th>Status</th><th>Where it comes from</th><th>Measured when</th><th>If it is wrong</th></tr>`+BASIS.map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td><td><span class="tag ${b[2]==='pm'?'as':b[2]}">${{me:'Measured',as:'Assumed',de:'Decided',pm:'Partly measured'}[b[2]]}</span></td><td>${b[3]}</td><td>${b[4]||'—'}</td><td>${b[5]||'—'}</td></tr>`).join('');
+  $('basisx').innerHTML=EX('bs','why show this','Some numbers were measured from the owner’s own data. Others are planning figures. A sponsor should be able to see which is which, and what would replace each assumption.')+VA('bs',true,'',VT([['Cost of one answer: 8,000 × $2/M + 2,000 × $10/M','$0.036','= $0.036',Math.abs(8000*2/1e6+2000*10/1e6-0.036)<1e-9],['Claims per document: 598 ÷ 166',(598/166).toFixed(2),'about 3.6',Math.abs(598/166-3.6)<0.05],['Claims in the year: 5,000 × 3.6',num(5000*3.6),'= 18,000',Math.round(5000*3.6)===18000],['Hours approving: 18,000 × 30 s ÷ 3,600',num(18000*30/3600),'about 150 h',Math.round(18000*30/3600)===150],['Busiest sprint at 32 s a claim: 625 × 3.6 × 32 ÷ 3,600 ÷ 2 weeks',(625*3.6*32/7200).toFixed(1)+' h a week','≤ '+MAXH,625*3.6*32/7200<=MAXH],['Busiest sprint at 33 s a claim',(625*3.6*33/7200).toFixed(1)+' h a week','> '+MAXH+' (breaks)',625*3.6*33/7200>MAXH],['Documents if approving takes 45 s: 5,000 × 32 ÷ 45',num(Math.floor(5000*32/45)),'about 3,550',Math.abs(5000*32/45-3555)<1],['Cheap model, one answer: 8,000 × $0.045/M + 2,000 × $0.27/M','$0.0009','about $0.0009',Math.abs(8000*0.045/1e6+2000*0.27/1e6-0.0009)<1e-9]],['Calculation','Result','Check','Result']));
+}
+function faqData(m,C,oc,sv){
+  const yr=l=>m.qs.reduce((a,p)=>a+p[l],0),regs=S.filter(s=>s.r!==undefined),pubS=S.find(s=>s.o.includes('pub')),ossS=S.find(s=>s.o.includes('oss')),orU=m.qs.reduce((a,p)=>a+p.OR,0),feeU=m.qs.reduce((a,p)=>a+p.F,0),dec=S.find(s=>s.t.startsWith('End-of-quarter release; get the server'));
+  const lines=ALL.map(l=>({l,v:yr(l)})).sort((a,b)=>b.v-a.v);
+  const before=S.filter(s=>s.id<13).reduce((a,s)=>a+(s.s.D||0),0);
+  return [
+  {t:'Money',q:'Could the cost grow beyond the cap?',a:`No. The cap of ${usd(CAP)} was raised twice by the owner before the year starts (12 December 2026, from $3,740 to $4,140 and then $4,400, for the student pilot, four more languages, BUP students from week 11, 100 students across campuses and focus groups). The budget lines come to ${usd(SUB)}, and the ${usd(RES)} reserve covers overruns on those lines only. Each budget line has its own OpenRouter key and spending limit, so a line that runs out stops instead of overspending. A monthly check freezes any line past 80% of its quarter until the owner moves reserve to it.`,v:VT([['Planned spending',usd(m.tot),'≤ '+usd(CAP),m.tot<=CAP],['Over the budget lines',usd(Math.max(0,m.tot-SUB)),'≤ reserve '+usd(RES),Math.max(0,m.tot-SUB)<=RES]],['Item','Value','Limit','Result']),ok:m.tot<=CAP,go:[['The cap check','ck8-va'],['The risks','#risks']]},
+  {t:'Money',q:'Where does the money go?',a:`The largest lines are ${lines.slice(0,3).map(o=>`${LN[o.l]} ${usd(o.v)}`).join(', ')}. In groups: people ${usd(yr('E')+yr('A')+yr('G'))}, AI model use ${usd(['B1','B2','B3','B4','B5','B6','F'].reduce((a,l)=>a+yr(l),0))}, paid data ${usd(yr('D'))}, hosting ${usd(yr('C'))}, reserve ${usd(RES)}.`,v:VT(lines.map(o=>[LN[o.l],usd(o.v),(o.v/CAP*100).toFixed(1)+'% of the cap']),['Line','Amount','Share']),ok:true,go:[['The money section','#money']]},
+  {t:'Money',q:'Why is the owner’s salary the largest line?',a:`The owner builds alone with AI agents and no developers are hired, so the sponsor’s money mostly funds one person’s time. The salary is BDT 15,000 a month, set by the owner on 2026-12-11: ${usd(1440)} for the year, ${(1440/CAP*100).toFixed(1)}% of the cap.`,v:VT([['BDT 15,000 × 12 months','BDT 180,000'],['÷ BDT 125 to the dollar',usd(180000/BDT),'= '+usd(1440),Math.abs(180000/BDT-1440)<0.5],['Share of the cap',(1440/CAP*100).toFixed(1)+'%']],['Step','Value','Limit','Result']),ok:true,go:[['The salary line','lE-va']]},
+  {t:'People',q:'Who builds it, and what is the limit of that?',a:`The owner alone, with AI agents and a Claude Pro subscription (${usd(200)} for the year). No developers are hired, and the owner approves every claim. The known limit is that one person builds it: the plan budgets no second person. Lost time is made up by the lead researcher: first in the quarter’s catch-up week, then with extra hours, so no work slips (lead researcher’s decision, 12 December 2026). Planned approval stays at 10 hours a week or less; only make-up time goes over it. A tired approval cannot let in a false quote: the checker rejects any quote not found word for word in its source. Each quarter report says whether make-up hours were needed. The code is open source until the end of Q3.`,v:VT([['Busiest approving sprint',`S${m.peakS}: ${m.peak.toFixed(1)} h a week`,'≤ '+MAXH,m.peak<=MAXH],['Catch-up weeks in the year',Q.length,'one a quarter',Q.length===4]],['Item','Value','Limit','Result']),ok:m.peak<=MAXH,go:[['The workload check','ck7-va']]},
+  {t:'Evidence',q:'How do we know an answer is right?',a:`Four layers. Each claim is stored with its exact quote and where it was found, and the owner approves it. A program (the checker) confirms every quote appears word for word in the saved source. The site checks each sentence of an answer against the claims it cites, as the answer is written. A 300-question test marks each candidate model and is rerun every quarter. These show whether claims are cited, numbers traced to their source and sentences held back. A cited claim is only as reliable as its source, which is why every claim shows where it was found.`,v:VT([['300-question test runs in the plan',S.filter(s=>s.o.includes('eval')).length,'at least one a quarter',S.filter(s=>s.o.includes('eval')).length>=4],['Checker errors allowed on any page',0,'= 0',oc[OUT.findIndex(o=>o.id==='chk')].pass]],['Item','Value','Limit','Result']),ok:true,go:[['The checker outcome','ochk-va'],['The test outcome','oeval-va']]},
+  {t:'Money',q:'Why OpenRouter, and what if it limits us?',a:`One account sells access to many AI models, so each model is chosen by test score and price, and each budget line gets its own key and spending limit. The fee is 5.5% on credit purchases, ${usd(feeU)} for the year. OpenRouter’s documentation (read 2026-12-12) says paid models have no platform-level request cap, while free models do (20 requests a minute, and 50 a day until $10 of credit is bought), which is why no free models are used. A host behind OpenRouter can still limit requests, and OpenRouter then tries other hosts for the same model. OpenRouter also holds the estimated cost of running requests against the balance, so credit is loaded one quarter at a time and requests set a sensible output length.`,v:VT([...m.qs.map((p,i)=>[`${Q[i].n}: ${usd2(p.OR)} × 5.5%`,usd2(p.F),'≤ '+usd(Q[i].b.F),p.F<=Q[i].b.F+0.5]),['Fee for the year',usd2(feeU)]],['Item','Value','Limit','Result']),ok:m.qs.every((p,i)=>p.F<=Q[i].b.F+0.5),go:[['The fee check','ck4-va'],['The fee line','lF-va']]},
+  {t:'Money',q:'Which AI models are used, and what if prices change?',a:`Claim extraction uses Claude Haiku 5.5 in batch mode, with rejected sources re-run on Claude Sonnet 5.5. Embeddings use Qwen3 Embedding 8B. The 300-question test has Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Claude Haiku 5.5 and DeepSeek V4.1 Flash answer, with GPT-6.2 Sol marking and Claude Sonnet 5.5 marking GPT’s own. Building and debugging use DeepSeek V4.1 Flash 1017. Prices were read from OpenRouter on 2026-12-11 (2026-12-12 for the debugging model). If answers cost 50% more, the reserve holds ${usd(RISKS[0][1])} for it, and sprint 17 measures the real cost before testers arrive.`,v:VT([['Claude Sonnet 5.5: 8,000 × $2/M + 2,000 × $10/M','$0.036','= $0.036',Math.abs(8000*2/1e6+2000*10/1e6-0.036)<1e-9],['Reserve for answers costing 50% more',usd(RISKS[0][1])]],['Item','Value','Limit','Result']),ok:true,go:[['The evaluation line','lB3-ex'],['The cost slider','#try']]},
+  {t:'Data and legal',q:'Is the data legally usable?',a:`Only sources whose terms allow it. ACLED is excluded because its terms bar building AI tools on its content. NewsAPI.ai (${usd(90)} a month) is bought only after its terms are confirmed in writing to allow storing articles and quoting them in an AI tool. If they are not, the plan uses free, openly licensed sources (UCDP, GDELT, ReliefWeb, UN documents) at ${usd(0)}. Saved third-party texts are never published. A lawyer’s review of terms and privacy is not in this plan: the owner removed it as not needed for now.`,v:VT([['Data spending before the written terms (sprint 13)',usd(before),'= $0',before===0]],['Item','Value','Limit','Result']),ok:before===0,go:[['The data outcome','odata-va'],['What is left out','#risks']]},
+  {t:'Data and legal',q:'What is public, and what stays private?',a:`Public: the code, open source until the end of Q3 (first release in week ${ossS.wk+1}), and from week ${pubS.wk+1} a read-only site of region 1 with short quotes and where each was found. Never public: third-party source texts, API keys and the owner’s chat log. What stays open after Q3 is decided in sprint ${dec.id} (weeks ${dec.wk} to ${dec.wk+1}) and reported to the sponsor.`,v:VT([['First public release of the code',`week ${ossS.wk+1}`,'before week 39',ossS.wk+1<=39],['Read-only site of region 1',`week ${pubS.wk+1}`,'week 12 or earlier',pubS.wk+1<=12]],['Item','Value','Limit','Result']),ok:true,go:[['The open-source outcome','ooss-va'],['The public-site outcome','opub-va']]},
+  {t:'Delivery',q:'What does the sponsor receive, and when?',a:`Quarterly reports in weeks ${Q.map((q,i)=>i*13+13).join(', ')}, a read-only public site of region 1 by week ${pubS.wk+1}, a public article on the first test results in week 13, students from week 11 (20 at BUP, 50 in Q2, 100 across campuses from Q3), a student-led focus group each quarter, a complete research paper after the twelve months with the sponsor acknowledged, and the decision on any unspent reserve. The sponsor has no say over content.`,v:VT([['Read-only site',`week ${pubS.wk+1}`,'week 12 or earlier',pubS.wk+1<=12],['Quarter reports',Q.map((q,i)=>i*13+13).join(', ')]],['Item','Value','Limit','Result']),ok:true,go:[['The timeline','#receive']]},
+  {t:'Money',q:'What happens to money that is not spent?',a:`It stays in the reserve of ${usd(RES)}. The sponsor decides what happens to any unspent reserve at the end of the year. The reserve is never used for new items.`,v:VT([['Reserve',usd(RES),'= sum of named risks',Math.abs(RISKS.reduce((a,r)=>a+r[1],0)-RES)<0.5]],['Item','Value','Limit','Result']),ok:true,go:[['The reserve','#risks']]},
+  {t:'Delivery',q:'What is left out?',a:`Removed by the owner as not needed for now: a lawyer’s review of terms and privacy, regional experts grading answers, a security review and outreach to researchers. Also not included: hired developers, a company or trade licence and tax advice, paid archives beyond the one data line, mobile apps, payment processing and a public launch. Any of these would need a new plan inside this cap.`,v:VT([['Items listed as left out',NOTIN.length,'',true]],['Item','Value','Limit','Result']),ok:true,go:[['The full list','#risks']]},
+  {t:'Evidence',q:'What is measured, and what is only assumed?',a:`Measured from the owner’s own data: the ${usd(0.036)} cost of an answer, 598 claims from 166 files (3.6 a document) and about 4,900 tokens a document. Assumed: 30 seconds to approve a claim, at most 10 hours a week, 22 working days a month, and a quarter of documents re-run. The ${usd(0.013)} cost of marking a test answer is a planning figure that the first test run replaces.`,v:VT([['Measured figures',BASIS.filter(b=>b[2]==='me').length],['Assumed figures',BASIS.filter(b=>b[2]==='as').length],['Decided figures',BASIS.filter(b=>b[2]==='de').length]],['Status','Count']),ok:true,go:[['The full table','#basis']]},
+  {t:'Delivery',q:'Why these six regions, in this order?',a:'Region 1 widens the Rohingya base already held (598 claims), so any fault in the new process shows against material already known. Region 2, India and Bangladesh, touches region 1 through borders, rivers and trade, and it meets the rule of two regions before any tester. Region 3, China in South and Southeast Asia, already runs through both. Region 4, Pakistan and Afghanistan, is the first region that does not border region 1 and the first to use the paid data source. Region 5 adds sea disputes and a regional bloc. Region 6 draws on all five.',v:VT(regs.map(s=>[`Region ${s.r+1}: ${RG[s.r]}`,`sprint ${s.id}, week ${s.wk+1}`]),['Region','Done']),ok:true,go:[['The sprints','#sprints']]},
+  {t:'People',q:'What do testers cost, and can it grow?',a:`Up to 10 testers, in the last quarter only: ${usd(90)} a month for 3 months (${usd(270)}), each with a daily limit of ${m.lim} answers at $${st.cost.toFixed(3)}. Opening to more people, or to the public, needs a new plan inside this cap.`,v:VT([['Test-user spending before week 40',usd(m.qs[0].B6+m.qs[1].B6+m.qs[2].B6),'= $0',m.qs[0].B6+m.qs[1].B6+m.qs[2].B6<0.005],['Daily limit each',m.lim,'≥ '+MINLIM,m.lim>=MINLIM]],['Item','Value','Limit','Result']),ok:m.lim>=MINLIM,go:[['The testers check','ck5-va'],['The daily-limit check','ck6-va']]},
+  {t:'Money',q:'What if a risk happens?',a:`Seven named risks size the reserve, each with its own amount and its own defence. The plan treats them one at a time and pays only from the reserve, so a bad month in one area cannot spend another line.`,v:VT([...RISKS.map(r=>[r[0],usd(r[1])]),['All seven',usd(RISKS.reduce((a,r)=>a+r[1],0)),'= '+usd(RES),true]],['Risk','Amount','Limit','Result']),ok:true,go:[['The risk list','#risks']]}];
+}
+function faq(m,C,oc,sv){
+  faqCache=faqData(m,C,oc,sv);
+  const topics=['All',...new Set(faqCache.map(f=>f.t))];
+  $('faqt').innerHTML=topics.map(t=>`<button data-ft="${t}" aria-pressed="${fq.t===t}">${t}</button>`).join('');
+  const q=fq.q.trim().toLowerCase();
+  const list=faqCache.map((f,i)=>({f,i})).filter(({f})=>(fq.t==='All'||f.t===fq.t)&&(!q||(f.q+' '+f.a).toLowerCase().includes(q)));
+  $('faqn').textContent=`${list.length} of ${faqCache.length} questions`;
+  $('faqlist').innerHTML=list.length?list.map(({f,i})=>`<div class="fq"><p class="eyebrow" style="margin:0">${f.t}</p><h3>${f.q}</h3><p>${f.a}</p><div class="go">${f.go.map(g=>`<button data-go="${g[1]}">Show: ${g[0]}</button>`).join('')}</div>${EX('fq'+i,'the reasoning',`The answer above is built from the same figures the checks use. Open the validation to see them, or use the buttons to jump to the part of the page that holds the working.`)}${VA('fq'+i,f.ok,'',f.v)}</div>`).join(''):`<div class="card">No question matches “${fq.q.replace(/</g,'&lt;')}”. Try a shorter word, or choose All.</div>`;
+}
+function sources(){
+  $('src').innerHTML=SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a> <span class="mut small">· read ${s[2]}</span></li>`).join('');
+}
+function extra(m,C,oc,sv){
+  $('mini').className=C.some(c=>!c.ok)?'fail':'';
+  $('miniT').textContent=C.some(c=>!c.ok)?`${C.filter(c=>!c.ok).length} of ${C.length} checks fail`:`All ${C.length} checks pass`;
+  glance(m,C,oc,sv);receive(m);share(m);risks(m);basis(m);faq(m,C,oc,sv);sources();
+}
+function go(spec){
+  if(spec[0]==='#'){const el=document.getElementById(spec.slice(1));if(el)el.scrollIntoView({block:'start'});return}
+  const ks=spec.split(',');ks.forEach(k=>{open.add(k);closed.delete(k)});render();
+  const el=document.querySelector('[data-k="'+ks[0]+'"]');if(el)el.scrollIntoView({block:'center'});
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const r=e.target.closest('[data-risk]');if(r){const i=+r.dataset.risk;risksOn.has(i)?risksOn.delete(i):risksOn.add(i);render();return}
+  const t=e.target.closest('[data-ft]');if(t){fq.t=t.dataset.ft;render();return}
+});
+$('faqq').addEventListener('input',e=>{fq.q=e.target.value;render()});
+$('prt').addEventListener('click',()=>window.print());
+let svd=null;
+window.addEventListener('beforeprint',()=>{svd=[allEx,allVa];allEx=allVa=true;render()});
+window.addEventListener('afterprint',()=>{if(svd){allEx=svd[0];allVa=svd[1];svd=null;render()}});
+{const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('#nav a')];
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-140px 0px -60% 0px'});
+ secs.forEach(s=>io.observe(s))}
+
 function render(){
   const m=model(),C=checks(m),oc=OUT.map(o=>outcome(o,m,C)),sv=S.map(s=>sprintVal(s,m,C));
   const fails=C.filter(c=>!c.ok).length,ofail=oc.filter(c=>!c.pass).length,sfail=sv.filter(v=>!v.pass).length;
@@ -500,38 +837,40 @@ function render(){
   $('statusT').textContent=fails?`${fails} of ${C.length} checks fail · ${OUT.length-ofail} of ${OUT.length} outcomes reached · ${S.length-sfail} of ${S.length} sprints pass`:`All ${C.length} checks pass · all ${OUT.length} outcomes reached · all ${S.length} sprints pass`;
   $('costO').textContent='$'+st.cost.toFixed(3)+' an answer';
   $('docsO').textContent=num(st.docs)+' documents';
-  $('costX').innerHTML=EX('cost','','The budget uses $0.036. Your chat log shows each question sends about 8,000 tokens and gets back about 2,000, follow-ups included. On Claude Sonnet 5.5, $2 in and $10 out per million tokens (OpenRouter, read 2026-12-11): 8,000 × $2/M + 2,000 × $10/M = $0.036. Moves your own use, test users and evaluation.');
-  $('docsX').innerHTML=EX('docs','','The budget assumes 5,000 documents. 25,000 would need about 47 hours a week of approving in the busiest sprint. Moves the extraction line and your approval hours.');
+  $('costX').innerHTML=EX('cost','','The budget uses $0.036. The owner’s chat log shows each question sends about 8,000 tokens and gets back about 2,000, follow-ups included. On Claude Sonnet 5.5, $2 in and $10 out per million tokens (OpenRouter, read 2026-12-11): 8,000 × $2/M + 2,000 × $10/M = $0.036. Moves the owner’s own use, test users and evaluation.');
+  $('docsX').innerHTML=EX('docs','','The budget assumes 5,000 documents. 25,000 would need about 47 hours a week of approving in the busiest sprint. Moves the extraction line and the owner’s approval hours.');
   $('pB').setAttribute('aria-pressed',String(st.cost===DEFC&&st.docs===DEFD));
   $('pM').setAttribute('aria-pressed',String(st.cost===OLDC&&st.docs===OLDD));
-  $('figs').innerHTML=[[usd(m.tot),'planned of '+usd(SUB)+' in budget lines'],m.tot<=CAP?[usd(CAP-m.tot),'left under the cap, reserve included']:[usd(m.tot-CAP),'over the cap'],['6 regions','held to the evidence rules'],['10 testers','at most, only in Q4 (weeks 40 to 52)'],[m.peak.toFixed(1)+' h/week','approving claims, busiest sprint']].map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+  $('figs').innerHTML=[[usdB(m.tot),'planned of '+usd(SUB)+' in budget lines'],m.tot<=CAP?[usdB(CAP-m.tot),'left under the cap, reserve included']:[usdB(m.tot-CAP),'over the cap'],['6 regions','held to the evidence rules'],['10 testers','at most, only in Q4 (weeks 40 to 52)'],[m.peak.toFixed(1)+' h/week','approving claims, busiest sprint']].map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
   const mx=Math.max(...m.sp.map(x=>x.tot));let h='';
   Q.forEach((q,qi)=>{S.filter(s=>s.q===qi).forEach(s=>{const v=m.sp[s.id-1].tot;h+=`<button style="grid-column:span 2;--c:${q.c}" class="${st.sel===s.id?'on':''} ${sv[s.id-1].pass?'':'no'}" data-s="${s.id}" aria-label="Sprint ${s.id}, ${s.t}, ${usd(v)}, ${sv[s.id-1].pass?'passes':'fails'}"><div class="bar" style="height:${Math.max(6,v/mx*100)}%"></div></button>`});h+=`<div class="rev" title="${q.n} catch-up week"></div>`});
   $('strip').innerHTML=h;
   $('axis').innerHTML=Q.map(q=>`<div style="--c:${q.c}">${q.n}<span>${q.w} · ${q.u}</span></div>`).join('');
   $('ckT').textContent=fails?`${fails} of ${C.length} checks fail`:`All ${C.length} checks pass`;
   $('checks').innerHTML=C.map((c,i)=>`<div class="ck${c.ok?'':' no'}"><div class="hd"><span class="m">${c.ok?'✓':'✕'}</span><div><b>${i+1}. ${c.t}</b><span class="why">${c.r}</span></div></div>${EX('ck'+i,'',CKX[i])}${VA('ck'+i,c.ok,'',c.v)}</div>`).join('');
-  $('qlist').innerHTML=Q.map((q,qi)=>`<div class="ql" style="--c:${q.c}"><h3>${q.n} · ${q.u}</h3>${S.filter(s=>s.q===qi).map(s=>`<button data-s="${s.id}" class="${st.sel===s.id?'on':''}" aria-label="Sprint ${s.id}: ${s.t}, ${sv[s.id-1].pass?'passes':'fails'}"><span class="n">S${s.id}</span><span>${s.t}</span><span class="s">${usd(m.sp[s.id-1].tot)}</span><span class="k${sv[s.id-1].pass?'':' no'}">${sv[s.id-1].pass?'✓':'✕'}</span></button>`).join('')}<div class="rv">Week ${qi*13+13}: catch-up and review</div></div>`).join('');
+  $('qlist').innerHTML=Q.map((q,qi)=>`<div class="ql" style="--c:${q.c}"><h3>${q.n} · ${q.u}</h3>${S.filter(s=>s.q===qi).map(s=>`<button data-s="${s.id}" class="${st.sel===s.id?'on':''}" aria-label="Sprint ${s.id}: ${s.t}, ${sv[s.id-1].pass?'passes':'fails'}"><span class="n">S${s.id}</span><span>${s.t}</span><span class="k${sv[s.id-1].pass?'':' no'}">${sv[s.id-1].pass?'✓':'✕'}</span><span class="s">${usd(m.sp[s.id-1].tot)}</span></button>`).join('')}<div class="rv">Week ${qi*13+13}: catch-up and review</div></div>`).join('');
   const s=S[st.sel-1],x=m.sp[st.sel-1],q=Q[s.q],v=sv[st.sel-1];
-  $('det').innerHTML=`<span class="chip q" style="--c:${q.c}">${q.n}</span><span class="chip">Weeks ${s.wk} to ${s.wk+1}</span><span class="chip">${q.u}</span><span class="chip">${usd(x.tot)} · ${bdt(x.tot)}</span>
+  $('det').innerHTML=`<span class="chip q" style="--c:${q.c}">${q.n}</span><span class="chip">Weeks ${s.wk} to ${s.wk+1}</span><span class="chip">${q.u}</span><span class="chip">${usd(x.tot)}</span>
   <h3>Sprint ${s.id}: ${s.t}</h3><ul>${s.g.map(g=>`<li>${g}</li>`).join('')}</ul>
   <div class="gate"><b>Done when</b> ${s.k}</div>
   ${EX('s'+s.id,'why this sprint, and why now',`<p>${s.w}</p><p class="small mut">${s.d.length?'Builds on sprint'+(s.d.length>1?'s ':' ')+s.d.join(' and ')+'. ':''}Moves these outcomes: ${s.o.map(id=>'\u201c'+OUT.find(o=>o.id===id).t+'\u201d').join('; ')}.</p>${terms([s.t,...s.g,s.k,s.w].join(' '))}`)}
   ${VA('s'+s.id,v.pass,'',v.html)}`;
-  $('outT').textContent=ofail?`At week 52: ${OUT.length-ofail} of ${OUT.length} outcomes reached`:`What you will have at week 52: all ${OUT.length} outcomes reached`;
+  $('outT').textContent=ofail?`At week 52: ${OUT.length-ofail} of ${OUT.length} outcomes reached`:`What the Geopolitical Knowledgebase will be at week 52: all ${OUT.length} outcomes reached`;
   $('mock').innerHTML=mockHTML(m,C,oc);
   $('metrics').innerHTML=metrics(m,C);
   $('regions').innerHTML=RG.map((r,i)=>{const sp=S.find(s=>s.r===i);return `<div class="rg" style="--c:${Q[sp.q].c}"><b>${i+1}</b><span>${r}</span><br><span>Done in sprint ${sp.id}, week ${sp.wk+1}</span></div>`}).join('');
   $('outs').innerHTML=OUT.map((o,i)=>{const r=oc[i];return `<div class="oc${r.pass?'':' no'}"><div class="hd"><span class="m">${r.pass?'✓':'✕'}</span><b>${o.t}</b></div><div class="dots" aria-hidden="true">${S.map(s=>`<i class="${r.by.includes(s.id)?'y':''}" style="--c:${Q[s.q].c}"></i>`).join('')}</div>${EX('o'+o.id,'',o.x)}${VA('o'+o.id,r.pass,'',r.html)}</div>`}).join('');
   const hd=`<tr><th>Line</th>${Q.map(q=>`<th>${q.n}</th>`).join('')}<th>Year</th><th>Budget</th></tr>`;
-  const rows=ALL.map(l=>{const yr=m.qs.reduce((a,p)=>a+p[l],0),bud=Q.reduce((a,q)=>a+q.b[l],0);return `<tr><td>${LN[l]}</td>${m.qs.map((p,i)=>`<td class="${p[l]>Q[i].b[l]+0.5?'over':''}">${usd(p[l])}</td>`).join('')}<td>${usd(yr)}</td><td>${usd(bud)}</td></tr>`}).join('');
-  $('tbl').innerHTML=hd+rows+`<tr><th>Total</th>${m.qs.map(p=>`<th>${usd(p.tot)}</th>`).join('')}<th>${usd(m.tot)}</th><th>${usd(SUB)}</th></tr><tr><td>Reserve</td><td></td><td></td><td></td><td></td><td></td><td>${usd(RES)}</td></tr><tr><th>Cap</th><th></th><th></th><th></th><th></th><th></th><th>${usd(CAP)} · ${bdt(CAP)}</th></tr>`;
+  const rows=ALL.map(l=>{const yr=m.qs.reduce((a,p)=>a+p[l],0),bud=Q.reduce((a,q)=>a+q.b[l],0);return `<tr><td>${LN[l]}</td>${m.qs.map((p,i)=>`<td class="${p[l]>Q[i].b[l]+0.5?'over':''}">${usdC(p[l])}</td>`).join('')}<td>${usdC(yr)}</td><td>${usdC(bud)}</td></tr>`}).join('');
+  $('tbl').innerHTML=hd+rows+`<tr><th>Total</th>${m.qs.map(p=>`<th>${usdC(p.tot)}</th>`).join('')}<th>${usdC(m.tot)}</th><th>${usdC(SUB)}</th></tr><tr><td>Reserve</td><td></td><td></td><td></td><td></td><td></td><td>${usdC(RES)}</td></tr><tr><th>Cap</th><th></th><th></th><th></th><th></th><th></th><th>${usdC(CAP)}</th></tr>`;
   $('lines').innerHTML=ALL.map(l=>{const bud=Q.reduce((a,q)=>a+q.b[l],0),yr=m.qs.reduce((a,p)=>a+p[l],0);const rr=m.qs.map((p,i)=>[`${Q[i].n}`,usd2(p[l]),'≤ '+usd(Q[i].b[l]),p[l]<=Q[i].b[l]+0.5]);const pass=rr.every(r=>r[3]);return `<div class="card"><b>${LN[l]}</b> <span class="mut small">${usd(yr)} planned of ${usd(bud)}</span>${EX('l'+l,'',LX[l])}${VA('l'+l,pass,'',VT(rr,['Quarter','Planned','Budget','Result']))}</div>`}).join('');
+  extra(m,C,oc,sv);
   draw(m);
+  annotate();
 }
 const svg=$('chart');
 function draw(m){
-  m=m||model();const W=svg.clientWidth||600,H=svg.clientHeight||240,L=52,R=14,T=14,B=28;
+  m=m||model();const W=svg.clientWidth||600,H=svg.clientHeight||240,L=46,R=84,T=14,B=28;
   const top=Math.max(CAP,m.tot)*1.08,x=w=>L+(W-L-R)*w/52,y=v=>T+(H-T-B)*(1-v/top);
   let cum=0;const pts=[[0,0]];S.forEach((s,i)=>{cum+=m.sp[i].tot;pts.push([s.wk+1,cum])});
   let bc=0;const env=[[0,0]];Q.forEach((q,i)=>{bc+=Object.values(q.b).reduce((a,v)=>a+v,0);env.push([i*13+13,bc])});
@@ -539,7 +878,7 @@ function draw(m){
   const line=pts.map((p,i)=>(i?'L':'M')+x(p[0])+','+y(p[1])).join('');
   const area=line+`L${x(pts[pts.length-1][0])},${y(0)}L${x(0)},${y(0)}Z`;
   const stp=top>12000?5000:top>6000?2000:1000,tv=[];for(let v=0;v<top;v+=stp)tv.push(v);
-  const ticks=tv.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v?'$'+v/1000+'k':'$0'}</text>`).join('');
+  const ticks=tv.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v?'$'+v/1000+'k':'$0'}</text><text x="${W-R+6}" y="${y(v)+4}" font-size="12" fill="var(--mut)">${v?'BDT '+(v*BDT/1000).toLocaleString('en-US')+'k':'BDT 0'}</text>`).join('');
   const qt=Q.map((q,i)=>`<text x="${x(i*13+6.5)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${q.n}</text>`).join('');
   const last=pts[pts.length-1];
   svg.innerHTML=`${ticks}${qt}<line x1="${L}" x2="${W-R}" y1="${y(CAP)}" y2="${y(CAP)}" stroke="var(--bad)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(CAP)-6}" text-anchor="end" font-size="12" fill="var(--bad)">Cap ${usd(CAP)}</text><path d="${envStep}" fill="none" stroke="var(--mut)" stroke-width="2"/><path d="${area}" fill="var(--acc)" opacity=".18"/><path d="${line}" fill="none" stroke="var(--accink)" stroke-width="3"/><circle cx="${x(last[0])}" cy="${y(last[1])}" r="5" fill="var(--accink)"/><text x="${x(last[0])-8}" y="${y(last[1])+18}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">${usd(last[1])}</text>`;

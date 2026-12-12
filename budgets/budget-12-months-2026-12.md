@@ -1,16 +1,20 @@
 # Twelve-month budget (costed 2026-12-11)
 
-**Hard cap: US$3,740 (BDT 467,500) for 12 months.** Set once; not to be raised. Budget lines US$3,078 plus a reserve of US$662 sized by named risks. Replaces the earlier US$6,600 estimate, whose lines were padded and not costed product by product.
+**Hard cap: US$4,400 (BDT 550,000) for 12 months.** Raised twice by the owner on 2026-12-12: from US$3,740 (BDT 467,500) to US$4,140 (BDT 517,500) for a student pilot (B5) and test questions in four more languages (B3); then to US$4,400 for 20 BUP students from week 11 growing to 100 students across campuses (B5), four student-led focus groups (G) and their OpenRouter fee, rounded up (the extra $15 to the reserve). Budget lines US$3,783 (BDT 472,875) plus a reserve of US$617 (BDT 77,125) sized by named risks. Replaces the earlier US$6,600 estimate, whose lines were padded and not costed product by product.
+
+**What year one is for:** Year one proves the method with one audience first: six regions held to one evidence standard, a measured accuracy figure in five languages, and a student pilot (20 BUP students in Q1, growing to 100 across campuses) whose use and focus groups are reported. It does not make the Geopolitical Knowledgebase a top pick for geopolitics. Reaching students, researchers and journalists widely is a question for year two, with its own plan and budget, decided on year one's results.
+
+**Start: January 2027** (owner, 2026-12-12); week 1 is taken as Monday 4 January 2027, so BUP students start the week of 15 March and the article and first focus group fall in the week of 29 March. Article outlet to be chosen by week 10; paper submitted within six months of the year’s end to a peer-reviewed journal, to be chosen.
 
 Basis: built by the owner with AI agents (no hired developers); model calls through OpenRouter; planning rate 1 USD = 125 BDT. Every price below was read on 2026-12-11 from the vendor's own page unless marked *est.*
 
-**Owner decisions (2026-12-11):** the owner is the only user and tester until the final quarter; up to 10 test users in Q4 only, and only once at least two regions are held; Claude Pro is enough for coding (no separate coding agent); the code is open source until the end of Q3; the owner's salary is BDT 15,000 a month.
+**Owner decisions (2026-12-11, users changed 2026-12-12):** The Geopolitical Knowledgebase is for students of international relations and political science, independent researchers and journalists, worldwide, in many languages and cultures; in year one **students first**: 20 international relations students at BUP (Bangladesh University of Professionals, the base campus) from week 11 testing region 1 in Bangla and English; 50 BUP students from several departments in Q2; 100 students from BUP, DU, JU, CU, RU, JnU and other campuses in Q3 and Q4; a student community in a free chat group and a student-led focus group each quarter. Languages: English, Bangla, Burmese, Hindi and Chinese. Up to 10 invited test users (researchers and journalists) in Q4 only, and only once at least two regions are held; Claude Pro is enough for coding (no separate coding agent); the code is open source until the end of Q3; the owner's salary is BDT 15,000 a month.
 
 ## Measured inputs
 
 | Input | Value | Source |
 |---|---|---|
-| Cost of one answer | **$0.036** | Owner's chat log: about 8,000 tokens in and 2,000 out per answer, follow-ups included, on Claude Sonnet 5.5 at $2 / $10 per million tokens (8,000 × $2/M + 2,000 × $10/M) |
+| Cost of one answer | **$0.036** (*partly measured*) | About 8,000 tokens in and 2,000 out per answer, follow-ups included, on Claude Sonnet 5.5 at $2 / $10 per million tokens (8,000 × $2/M + 2,000 × $10/M). The owner's chat log (16 answers, 2026-12-11) shows answers of about 1,100 tokens (median, characters ÷ 4), under the 2,000 assumed; it records no input tokens, so 8,000 in is an estimate. Measured for real in sprints 1 and 2 |
 | Documents in the year | **5,000** | Owner decision |
 | Tokens per document | **about 4,900** (median 2,000; 90th percentile 11,500) | The 149 text sources held in the base now (characters ÷ 4) |
 | Claims per document | **3.6** | 598 claims from 166 source files held now |
@@ -21,19 +25,21 @@ Basis: built by the owner with AI agents (no hired developers); model calls thro
 | # | Line | Named product and price (per million tokens: in / out) | Working | USD | BDT |
 |---|---|---|---|---:|---:|
 | **A** | **Claude Pro, yearly** | Anthropic Claude Pro: $200 billed up front for the year ($17 a month; $20 if billed monthly) | Paid in Q1 | **200** | **25,000** |
-| **B** | **OpenRouter API use, with the fee** | | | **788** | **98,500** |
+| **B** | **OpenRouter API use, with the fee** | | | **1,368** | **171,000** |
 | B1 | Claim extraction | **Claude Haiku 5.5, batch** ($0.05 / $0.25); documents the checker rejects are re-run on **Claude Sonnet 5.5, batch** ($1 / $5) | Extraction: 7,000 tokens in + 1,000 out on Haiku batch = $0.0006 a document; a quarter of documents re-run on Sonnet batch at $0.012 each adds $0.003; $0.0036 × 5,000 = $18. Pilot (S3): 40 held sources × 20 prompt rounds on Sonnet batch × $0.012 = $9.60, rounded to $10. $18 + $10 = $28 | 28 | 3,500 |
 | B2 | Embeddings for search | **Qwen3 Embedding 8B** ($0.01), multilingual | Claims, questions and full source text ≈ 28M tokens, embedded three times = $0.84. The line ($3 a quarter) covers a switch to OpenAI text-embedding-3-large ($0.13) | 12 | 1,500 |
-| B3 | Evaluation (the 300-question test) | Answers from five models: **Claude Sonnet 5.5** ($2 / $10), **GPT-6.2 Sol** ($2 / $10), **Gemini 4 Hydrogen** ($1.50 / $7.50), **Claude Haiku 5.5** ($0.10 / $0.50), **DeepSeek V4.1 Flash** ($0.05 / $0.48). Graded by **GPT-6.2 Sol, batch** ($1 / $5); GPT's own answers graded by **Claude Sonnet 5.5, batch**, so no model marks itself | Answers $0.102 + grading 5 × $0.013 = $0.167 a question; a full run of 300 = $50. Runs: S4 $50, S6 $60 (with region 1 questions), S10 $15, S12 $50, S17 $20, S18 $50, S22 $20, S23 $70 (seven models) | 335 | 41,875 |
-| B4 | Owner's own use | Building and debugging on **free models** (OpenRouter's free models, 1,000 requests a day once $10 of credit is bought; the owner's existing free Gemini key); paid answers on Claude Sonnet 5.5 only for quality checks | 10 paid answers a working day × $0.036 × 22 days × 12 months = $95 | 100 | 12,500 |
+| B3 | Evaluation (the 300-question test) | Answers from five models: **Claude Sonnet 5.5** ($2 / $10), **GPT-6.2 Sol** ($2 / $10), **Gemini 4 Hydrogen** ($1.50 / $7.50), **Claude Haiku 5.5** ($0.10 / $0.50), **DeepSeek V4.1 Flash** ($0.05 / $0.48). Graded by **GPT-6.2 Sol, batch** ($1 / $5); GPT's own answers graded by **Claude Sonnet 5.5, batch**, so no model marks itself | Answers $0.102 + grading 5 × $0.013 = $0.167 a question; a full run of 300 = $50. Runs: S4 $50, S6 $60 (with region 1 questions), S10 $15, S12 $50, S17 $20, S18 $50, S22 $20, S23 $70 (seven models) = $335. **Languages (added 2026-12-12):** 200 more questions, 50 each in Bangla, Burmese, Hindi and Chinese, on the five full runs (S4, S6, S12, S18, S23): 200 × $0.167 = $33.40 a run × 5 = $167. The owner checks English and Bangla; Burmese, Hindi and Chinese are checked by volunteer reviewers (B5). **Open-weight models (owner, 2026-12-12):** they are among sprint 17's two cheap candidates and at least two of sprint 23's seven models, inside this line; one may replace Claude Sonnet 5.5 as the main model if it scores at least as well overall, in each language and on region 3 (China) questions. Any saving stays in its line; unspent money is the sponsor's to decide at year end | 502 | 62,750 |
+| B4 | Owner's own use | Building and debugging on a **cheap paid model**: **DeepSeek V4.1 Flash 1017** on OpenRouter, about $0.0009 an answer at 8,000 in + 2,000 out (host Cohere, fp8, $0.045 / $0.27 per million, read 2026-12-12). No free models: their request caps are not affordable (owner, 2026-12-12). Paid answers on Claude Sonnet 5.5 only for quality checks | 10 Sonnet answers a working day × $0.036 × 22 days × 12 months = $95. The other $5 buys about 5,500 cheap answers (5 ÷ $0.0009), about 21 a working day over 264 days. *est.*: the real number of building answers is not measured. More than that comes from the reserve, only with the owner's approval. Claude Pro (line A) cannot pay for these: it is a subscription for building, while the site's own answers go through OpenRouter and are billed per answer | 100 | 12,500 |
+| B5 | Student pilot, weeks 11 to 52 | **Claude Sonnet 5.5** ($0.036 an answer), 3 answers a week each. Q1: 20 international relations students at BUP from week 11, invite codes, region 1 in Bangla and English, with the department's written permission. Q2: 50 BUP students from several departments. Q3 and Q4: 100 students from BUP, DU, JU, CU, RU, JnU and other campuses, signed in with a university email. Three volunteer reviewers from Q2, one each for Burmese, Hindi and Chinese, must hold a student email from Myanmar, India or China; they check answers in their language and get 6 answers a week. Until a language has its reviewer, answers in it are labelled "not reviewed by a person". Own key with a hard spending limit, so it cannot overrun | 20 × 3 × 3 weeks + 50 × 3 × 13 + 100 × 3 × 26 + 3 × 6 × 39 = 10,632 answers × $0.036 = $382.75. By quarter 6.50 / 78.70 / 148.90 / 148.90. *est.*: real use not measured | 383 | 47,875 |
 | B6 | Test users, Q4 only | Claude Sonnet 5.5 | $90 a month × 3 months. Up to 10 testers; daily limit $90 ÷ $0.036 ÷ (10 × 22) = 11 answers each | 270 | 33,750 |
-| B7 | OpenRouter credit fee | 5.5% on card purchases ($0.80 minimum per purchase); 5% by crypto | 5.5% of each quarter's OpenRouter use, rounded up: 9 / 6 / 6 / 22 | 43 | 5,375 |
-| **C** | **Hosting** | $0 in Q1 to Q3 (owner's Mac; public code repository; from week 12 a read-only public site of region 1, the evidence and perspectives with no AI answers, on a free static host such as GitHub Pages or Cloudflare Pages, decided 2026-12-12 for the sponsor proposal). From week 37: **DigitalOcean** Basic server, 2 GB memory, 2 processors, $18 a month, plus daily backups at 30% ($5.40), Singapore or Bangalore region. Domain about $15 a year (*est.*) | $23.40 × 4 months + $15 = $108.60 | **110** | **13,750** |
+| B7 | OpenRouter credit fee | 5.5% on card purchases ($0.80 minimum per purchase); 5% by crypto | 5.5% of each quarter's OpenRouter use, rounded up: 13 / 12 / 16 / 32 | 73 | 9,125 |
+| **C** | **Hosting** | From week 1: **Hostinger KVM 1** virtual server (1 processor, 4 GB memory, 50 GB disk, weekly backups included), **a 12-month plan paid up front in Q1** at its yearly renewal price, **$12.99 a month** (not the sale price), India or Malaysia data centre (read 2026-12-12; owner's choice the same day). It runs the owner's AI site all year, off the Mac, and the testers' site from week 40. The week-12 read-only public site of region 1 (evidence and perspectives, no chat box; from sprint 7, also real questions BUP students asked, with the analyst's answer and evidence, chosen and checked by the lead researcher, with consent and no names; $0, the answers are already paid for). Each later region joins the public site as soon as it passes the checker (owner, 2026-12-12): 1, 3, 5 and 6 regions public by the end of Q1, Q2, Q3 and Q4 stays on a free static host such as GitHub Pages or Cloudflare Pages. Domain about $15 a year (*est.*; Hostinger lists a free first-year domain, conditions not checked, not counted) | $12.99 × 12 = $155.88 + $15 = $170.88 | **171** | **21,375** |
 | **D** | **Paid data source** | **NewsAPI.ai** basic plan: $90 a month for 5,000 searches, full article text, full archive. Paid only after its terms are confirmed in writing to allow storing articles and quoting them in an AI tool. If not, fall back to free, openly licensed sources at $0: UCDP (CC BY 4.0), GDELT, ReliefWeb, UN documents | $90 × 6 months (weeks 27 to 52) | **540** | **67,500** |
 | **E** | **Owner's salary** | BDT 15,000 a month (owner, 2026-12-11) | 12 × BDT 15,000 = BDT 180,000 at 125 = $1,440 | **1,440** | **180,000** |
-| | **Budget lines** | | | **3,078** | **384,750** |
-| **R** | **Reserve** | Named risks below; only for overruns in A to E, never new items | | **662** | **82,750** |
-| | **Total (hard cap)** | | | **3,740** | **467,500** |
+| **G** | **Student focus groups** | Four student-led focus groups, one at the end of each quarter (weeks 13, 26, 39, 52): refreshments and printed consent forms. A trained student volunteer leads; the lead researcher is not in the room. Summary, without names, in each quarter report. Students talk between sessions in a free chat group ($0) | 4 × BDT 2,000 (owner's figure) | **64** | **8,000** |
+| | **Budget lines** | | | **3,783** | **472,875** |
+| **R** | **Reserve** | Named risks below; only for overruns in A to G, never new items | | **617** | **77,125** |
+| | **Total (hard cap)** | | | **4,400** | **550,000** |
 
 ## Reserve: named risks
 
@@ -42,11 +48,12 @@ Basis: built by the owner with AI agents (no hired developers); model calls thro
 | Answers cost 50% more than $0.036 (a dearer model wins the test, or answers grow longer) | +50% on the answer part of B3 (~$200), B4 and B6 | 285 |
 | Claude Pro's limits too tight for a stretch | One month of Claude Max | 100 |
 | The data source needs its next plan ($150 a month) for 3 months | +$60 × 3 | 180 |
-| The test server needs 4 GB ($24 a month plus backups) | +$7.80 × 4 months, rounded | 40 |
 | 25% more documents | B1 and B2 | 10 |
 | Haiku’s suggestions fail more often: half the documents, not a quarter, re-run on Sonnet 5.5 | 1,250 more re-runs × $0.012 | 15 |
-| Rounding and small extras (the taka moving against the dollar, purchase minimums) | | 32 |
-| **Reserve** | | **662** |
+| Rounding and small extras (the taka moving against the dollar, purchase minimums) | | 27 |
+| **Reserve** | | **617** |
+
+The student pilot (B5) is not in the "answers cost 50% more" risk: its key has a hard spending limit, so dearer answers mean fewer student answers, not an overrun.
 
 ## By quarter (before reserve)
 
@@ -55,37 +62,69 @@ Basis: built by the owner with AI agents (no hired developers); model calls thro
 | A Claude Pro | 200 | 0 | 0 | 0 | 200 |
 | B1 Claim extraction | 14.50 | 4.50 | 4.50 | 4.50 | 28 |
 | B2 Embeddings | 3 | 3 | 3 | 3 | 12 |
-| B3 Evaluation | 110 | 65 | 70 | 90 | 335 |
+| B3 Evaluation | 176.80 | 98.40 | 103.40 | 123.40 | 502 |
 | B4 Owner's own use | 25 | 25 | 25 | 25 | 100 |
+| B5 Student pilot | 6.50 | 78.70 | 148.90 | 148.90 | 383 |
 | B6 Test users | 0 | 0 | 0 | 270 | 270 |
-| B7 OpenRouter fee | 9 | 6 | 6 | 22 | 43 |
-| C Hosting | 0 | 0 | 39 | 71 | 110 |
+| B7 OpenRouter fee | 13 | 12 | 16 | 32 | 73 |
+| C Hosting | 171 | 0 | 0 | 0 | 171 |
 | D Paid data | 0 | 0 | 270 | 270 | 540 |
 | E Owner's salary | 360 | 360 | 360 | 360 | 1,440 |
-| **Total USD** | **721.50** | **463.50** | **777.50** | **1,115.50** | **3,078** |
-| **Total BDT** | **90,187.50** | **57,937.50** | **97,187.50** | **139,437.50** | **384,750** |
+| G Focus groups | 16 | 16 | 16 | 16 | 64 |
+| **Total USD** | **985.80** | **597.60** | **946.80** | **1,252.80** | **3,783** |
+| **Total BDT** | **123,225** | **74,700** | **118,350** | **156,600** | **472,875** |
+
+## Assumptions: when each is measured, and what happens if it is wrong
+
+| Assumption | Today | Measured in | If it is wrong |
+|---|---|---|---|
+| Cost of one answer | $0.036 (BDT 4.50), partly measured | Sprints 1 and 2 (sprint 1 logs the cost of every answer) | Up to 50% dearer: the reserve's first risk, $285 (BDT 35,625). The student line has a hard limit, so students get fewer answers. More than 50%: a cheaper default model is chosen in sprint 6 |
+| Seconds to approve one claim | 30 | Sprint 3 pilot (owner's choice, 2026-12-12) | The plan holds up to 32 seconds (busiest sprint 10.0 hours a week); at 33 it passes 10 hours. Slower than 32: documents cut to 5,000 × 32 ÷ the measured seconds (at 45 seconds, about 3,550) |
+| Share re-run on Sonnet | a quarter | Sprint 3 pilot | Up to half: the reserve, $15 (BDT 1,875) |
+| Cost of marking one test answer | $0.013 (BDT 1.63) | Sprint 4, first test run | The smaller runs in sprints 10, 17 and 22, $55 (BDT 6,875), are cut first so B3 stays inside $502 (BDT 62,750); beyond that, the reserve's first risk |
+| Building and debugging answers a day | about 21 | Sprints 1 and 2, cost log (one session on 2026-12-11 used 16 answers in two hours) | More than 21 a working day: the owner approves a draw on the reserve |
+| Sonnet quality checks a day | 10 | Weekly, cost log | Fewer leave money in B4; more need the owner's approval (owner kept B4 at $100 on 2026-12-12) |
+| Student answers a week | 3 each (60 a week in Q1, 150 in Q2, 300 in Q3 and Q4) | From week 11, log | The weekly limit stops overuse; B5's key has a hard spending limit |
+| Domain | about $15 (BDT 1,875) | Sprint 1, when bought (own name; xyra.systems belongs to the sponsor) | Dearer: the reserve's rounding risk, $12 (BDT 1,500) |
+
+## If the lead researcher loses time
+
+Lost time is made up by the lead researcher: first in the quarter's catch-up week, then with extra hours, so no work slips (lead researcher's decision, 12 December 2026). Planned approval stays at 10 hours a week or less; only make-up time goes over it. A tired approval cannot let in a false quote: the checker rejects any quote not found word for word in its source. Each quarter report says whether make-up hours were needed. This is a risk the lead researcher accepts; the plan names no backup person and budgets none.
 
 ## Rules that keep it under the cap
 
 1. **Prepay each quarter.** Load OpenRouter credits for the quarter only (four purchases, so the $0.80 minimum fee never applies). Money a quarter does not spend rolls forward; nothing is borrowed from a later quarter except through the reserve.
-2. **One OpenRouter key per line** (extraction, evaluation, owner, test users), each with its own spending limit (OpenRouter Standard plan: budgets and spend controls).
-3. **Test users have a daily limit each** (11 answers at $0.036). Opening to more than 10 people, or to the public, needs a new plan inside this cap.
+2. **One OpenRouter key per line** (extraction, evaluation, owner, students, test users), each with its own spending limit (OpenRouter Standard plan: budgets and spend controls).
+3. **Test users have a daily limit each** (11 answers at $0.036); **students a weekly limit** (3 answers; reviewers 6). Opening to more than 100 students and 10 testers, or to the public, needs a new plan inside this cap.
 4. **Batch mode for anything that can wait** (extraction, grading): half the price, results within hours.
-5. **OpenRouter privacy settings:** allow only providers that do not train on prompts for paid calls. Free models may log prompts; use them only for building and debugging, never for testers' questions.
+5. **OpenRouter privacy settings:** allow only providers that do not train on prompts, for every call, including building and debugging. No free models are used (their request caps are not affordable).
 6. **Monthly check** against the quarter table. Any line over 80% of its quarter is frozen until the owner moves reserve to it.
 
 ## Alternatives considered
 
-- **OpenRouter fee:** bringing your own provider keys to OpenRouter has no fee up to $25,000 of use a month, but needs a separate paid account with each provider. At about $755 of use a year the fee is $43, so the plan keeps one OpenRouter account. Paying by crypto (5%) would save about $4.
+- **OpenRouter fee:** bringing your own provider keys to OpenRouter has no fee up to $25,000 of use a month, but needs a separate paid account with each provider. At about $1,295 of use a year the fee is $73, so the plan keeps one OpenRouter account. Paying by crypto (5%) would save about $4.
 - **Data:** ACLED is excluded. Its content terms bar using ACLED content to build AI tools, and commercial use needs a licence priced only by private quote.
-- **Hosting:** Hetzner was cheaper on paper (CX23 about €6 a month, third-party figure), but its own site showed every cloud server as unavailable on 2026-12-11, and its prices rose from June 2026. DigitalOcean's prices are fixed and published.
+- **Hosting (owner's choice, 2026-12-12): Hostinger KVM 1 for the whole year from Q1, at the 12-month plan's renewal price ($12.99 a month, $155.88 paid up front).** Rejected the same day: the monthly plan from week 37 only ($19.49 a month, $93 with the domain; the site would stay on the Mac until then); the 12-month plan at the crossed-out price $19.49 × 12 = $233.88, which would leave the named risks $67 short under the cap; the sale price ($6.99 a month, $83.88 a year; ends about 2026-12-14, and the year would start on the day of purchase, before the project's start date is set). If it is bought on sale, the $72 saved goes to the reserve. Against DigitalOcean (2 GB with daily backups, $23.40 a month): twice the memory for less, but backups are weekly, not daily. Hostinger's shared "Unlimited" web hosting was rejected: it runs websites and Node.js apps, not a Python server that stays running and streams answers, and its "unlimited" is subject to a fair-usage policy. Hetzner was cheaper on paper (CX23 about €6 a month, third-party figure), but its own site showed every cloud server as unavailable on 2026-12-11, and its prices rose from June 2026.
 - **Coding agent:** removed. The owner judges Claude Pro enough; one month of Claude Max is held in the reserve if not.
 
 ## Open source until the end of Q3: what may and may not be published
 
 - **May be published:** the code (`site/`, `tools/`), the evidence rules, the claims ledger structure.
 - **Must not be published** without checking each licence: the saved source files in `01__myanmar_rohingya/sources/` (mostly third-party articles and reports), API keys (`~/.config/xyra/`, never in the repository) and the owner's chat log (`~/.local/share/xyra/`, outside the repository).
+- **Published from a new public repository with a fresh history** (sprint 2). The existing private repository is never made public: its history holds all 166 saved third-party source files (checked 2026-12-12). Before the first push, the new repository is scanned for source files, keys and the chat log.
+- **The week-12 public site is built without the chat box** (sprint 6); the AI analyst stays on the rented server.
 - The owner does not use git; publishing the repository needs git, which an agent would handle.
+
+## Sponsor receives, quarter by quarter
+
+Always: acknowledgement on the site and in the public code (no say over content); a report each quarter with spending against every line; the decision on any unspent reserve at year end; a complete research paper after the twelve months, sponsor acknowledged.
+
+| Quarter | Pays | What the sponsor can see or check |
+|---|---|---|
+| **Q1** (weeks 1–13) | $985.80 (BDT 123,225) | Code public (week 4); 20 BUP international relations students using the analyst on region 1 in Bangla and English (from week 11); region 1 public as a read-only site (week 12); **a public article** on the first accuracy test, sponsor acknowledged (week 13; owner's article, short quotes only, must not claim the Knowledgebase is accurate or better; venue not chosen); first student-led focus group (week 13); Q1 report with the accuracy score sheet |
+| **Q2** (weeks 14–26) | $597.60 (BDT 74,700) | 50 BUP students from several departments; **regions 2 and 3 public** as each passes its check; real student questions with answers on the public site (from sprint 7); test fixes and rerun; a free student chat group; second focus group (week 26); Q2 report with student use and the focus-group summary |
+| **Q3** (weeks 27–39) | $946.80 (BDT 118,350) | 100 students from BUP, DU, JU, CU, RU, JnU and others (from week 27); **regions 4 and 5 public**; licensed news if its terms allow; whether an open model replaces the main model (sprint 17); the open-source decision (sprint 18); third focus group (week 39); Q3 report |
+| **Q4** (weeks 40–52) | $1,252.80 (BDT 156,600) | **Region 6 public**; up to 10 invited researchers and journalists; the full evidence check and final accuracy test; fourth focus group (week 52); year-end review and report |
 
 ## Not included
 
@@ -96,7 +135,9 @@ Removed by the owner on 2026-12-11 as not needed for now: lawyer review of terms
 - Claude Pro price: https://claude.com/pricing (read 2026-12-12)
 - OpenRouter model and embedding prices: https://openrouter.ai/api/v1/models and https://openrouter.ai/api/v1/embeddings/models
 - OpenRouter fee, bring-your-own-key terms and free-model limits: https://openrouter.ai/pricing and https://openrouter.ai/docs/faq
-- DigitalOcean server prices and backups: https://www.digitalocean.com/pricing/droplets
+- Hostinger VPS prices (KVM 1: 12-month term $83.88 on sale, renews at $12.99 a month; 1-month term $19.49): https://www.hostinger.com/pricing/vps-hosting (read 2026-12-12)
+- Hostinger web hosting (rejected): https://www.hostinger.com/web-hosting (read 2026-12-12)
+- DigitalOcean server prices and backups (compared): https://www.digitalocean.com/pricing/droplets
 - NewsAPI.ai plans: https://newsapi.ai/plans
 - ACLED terms: https://acleddata.com/eula and https://acleddata.com/contentusage
 - Hetzner availability: https://www.hetzner.com/cloud/regular-performance
